@@ -16,7 +16,7 @@ const certificates = [
     date: "2025",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/123e83eb-ba45-41a5-b812-44e8fc64fa2e",
-    image: "/public/certificados/html.jpg",
+    image: "/certificados/html.jpg",
     technologies: ["HTML5", "Web Semântica"],
   },
   {
@@ -25,7 +25,7 @@ const certificates = [
     date: "2026",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/ac776603-a40e-4759-a9a9-03b3c4296df8",
-    image: "/public/certificados/css.jpg",
+    image: "/certificados/css.jpg",
     technologies: ["CSS3", "Flexbox", "Grid Layout"],
   },
   {
@@ -34,7 +34,7 @@ const certificates = [
     date: "2026",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/a1d8a77f-e1bf-4157-ba43-d0aa1a75716b",
-    image: "/public/certificados/js.jpg",
+    image: "/certificados/js.jpg",
     technologies: ["JavaScript ES6+", "DOM", "Async/Await"],
   },
   {
@@ -43,7 +43,7 @@ const certificates = [
     date: "2026",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/3b88cf01-3170-4e41-b428-e1bd45c7b5f5",
-    image: "/public/certificados/ts.jpg",
+    image: "/certificados/ts.jpg",
     technologies: ["TypeScript", "Interfaces", "Generics"],
   },
   {
@@ -52,7 +52,7 @@ const certificates = [
     date: "2026",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/d846cecf-81ca-4298-8a0b-ac7ae266e5fc",
-    image: "/public/certificados/react.jpg",
+    image: "/certificados/react.jpg",
     technologies: ["React.js", "Next.js", "SSR", "Hooks"],
   },
   {
@@ -61,7 +61,7 @@ const certificates = [
     date: "2026",
     category: "Ferramentas",
     link: "https://escola.formacao.dev/certificado/5ceffd03-5c81-4f51-8ccc-dab62e39d5e2",
-    image: "/public/certificados/terminal.jpg",
+    image: "/certificados/terminal.jpg",
     technologies: ["Terminal", "Bash", "Comandos CLI"],
   },
   {
@@ -70,7 +70,7 @@ const certificates = [
     date: "2026",
     category: "Ferramentas",
     link: "https://escola.formacao.dev/certificado/380c90c3-b5e1-48ec-b3f0-819bb14370fa",
-    image: "/public/certificados/github.jpg",
+    image: "/certificados/github.jpg",
     technologies: ["Git", "GitHub", "Versionamento"],
   },
   {
@@ -79,7 +79,7 @@ const certificates = [
     date: "2026",
     category: "Frontend",
     link: "https://escola.formacao.dev/certificado/8520e3d6-3dc3-436a-8cc8-b7a9aeff01f5",
-    image: "/public/certificados/front-end-moderno.jpg",
+    image: "/certificados/front-end-moderno.jpg",
     technologies: ["Webpack", "Gulp", "Projetos Reais"],
   },
   {
@@ -88,7 +88,7 @@ const certificates = [
     date: "2026",
     category: "Backend",
     link: "https://escola.formacao.dev/certificado/60714e12-bad7-4503-85b4-8069aaacf3b1",
-    image: "/public/certificados/node.jpg",
+    image: "/certificados/node.jpg",
     technologies: ["Node.js", "Express", "REST API"],
   },
   {
@@ -97,7 +97,7 @@ const certificates = [
     date: "2026",
     category: "Banco de dados", // Ajustado para gerar o filtro automaticamente
     link: "https://escola.formacao.dev/certificado/2a1df543-c6b8-434a-bccd-06674de95280",
-    image: "/public/certificados/sql.jpg",
+    image: "/certificados/sql.jpg",
     technologies: ["SQL", "Supabase", "PostgreSQL"],
   },
 ];

@@ -22,14 +22,14 @@ export const Experience = () => {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
-            Trajetória Profissional
+            Experiência
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Experiência
+          <h2 className="text-xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+            Atuação prática
             <span className="font-serif italic font-normal text-white">
               {" "}
-              em projetos reais.
+              em ambiente profissional
             </span>
           </h2>
 
