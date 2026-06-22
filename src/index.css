@@ -1,31 +1,32 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0f1418;
-  --color-foreground: #f0f2f5;
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
 
-  --color-card: #141a1f;
+  --color-card: #111113;
 
-  --color-primary: #28d4ee;
-  --color-primary-foreground: #ffffff;
+  --color-primary: #fafafa;
+  --color-primary-foreground: #09090b;
 
-  --color-secondary: #1f2830;
-  --color-secondary-foreground: #28d4ee;
+  --color-secondary: #18181b;
+  --color-secondary-foreground: #a1a1aa;
 
-  --color-muted: #252e37;
-  --color-muted-foreground: #7a8491;
+  --color-muted: #27272a;
+  --color-muted-foreground: #71717a;
 
-  --color-border: #242b32;
+  --color-border: #27272a;
 
   --radius: 0.75rem;
 
-  --color-highlight: #f5a623;
-  --color-surface: #1a2329;
+  --color-highlight: #d4d4d8;
+  --color-surface: #18181b;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: dark;
   }
 
   button {
@@ -57,13 +58,13 @@
   }
 
   .glow-text {
-    text-shadow: 0 0 30px color-mix(in srgb, var(--color-primary) 50%, transparent);
+    text-shadow: 0 0 30px color-mix(in srgb, var(--color-foreground) 25%, transparent);
   }
 
   .glow-border {
     box-shadow:
-      0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent),
-      inset 0 0 20px color-mix(in srgb, var(--color-primary) 5%, transparent);
+      0 0 20px color-mix(in srgb, var(--color-foreground) 10%, transparent),
+      inset 0 0 20px color-mix(in srgb, var(--color-foreground) 3%, transparent);
   }
 }
 
@@ -170,15 +171,14 @@
   }
 
   .animated-border:hover {
-    background-color: color-mix(in srgb, #26c4b8 15%, transparent);
+    background-color: color-mix(in srgb, var(--color-foreground) 10%, transparent);
     backdrop-filter: blur(16px);
-    box-shadow: 0 0 20px color-mix(in srgb, #26c4b8 20%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-foreground) 15%, transparent);
   }
 
   .timeline-glow {
     box-shadow:
-      0 0 40px color-mix(in srgb, var(--color-primary) 35%, transparent),
-      0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
+      0 0 20px color-mix(in srgb, var(--color-foreground) 15%, transparent);
   }
 }
 

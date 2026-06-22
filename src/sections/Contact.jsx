@@ -1,85 +1,16 @@
-import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from "lucide-react";
-import { Button } from "@/components/Button";
-import { useState } from "react";
-import emailjs from "@emailjs/browser";
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "E-mail",
-    value: "klayver7paula@gmail.com",
-    href: "mailto:seu.email@exemplo.com",
-  },
-  {
-    icon: Phone,
-    label: "Telefone",
-    value: "+55 (27) 99236-2709",
-    href: "tel:+5527992362709",
-  },
-  {
-    icon: MapPin,
-    label: "Localização",
-    value: "Vila Velha, ES • Brasil",
-    href: "#",
-  },
-];
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Github,
+  ArrowUpRight,
+} from "lucide-react";
 
 export const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isLoading, setIsLoading] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState({
-    type: null, // 'success' or 'error'
-    message: "",
-  });
-
-  const handleSubmit = async e => {
-    e.preventDefault();
-
-    setIsLoading(true);
-    setSubmitStatus({ type: null, message: "" });
-    try {
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-      if (!serviceId || !templateId || !publicKey) {
-        throw new Error(
-          "EmailJS configuration is missing. Please check your environment variables."
-        );
-      }
-
-      await emailjs.send(
-        serviceId,
-        templateId,
-        {
-          name: formData.name,
-          email: formData.email,
-          message: formData.message,
-        },
-        publicKey
-      );
-
-      setSubmitStatus({
-        type: "success",
-        message: "Mensagem enviada com sucesso! Responderei em breve.",
-      });
-      setFormData({ name: "", email: "", message: "" });
-    } catch (err) {
-      console.error("EmailJS error:", error);
-      setSubmitStatus({
-        type: "error",
-        message: error.text || "Falha ao enviar a mensagem. Por favor, tente novamente.",
-      });
-    } finally {
-      setIsLoading(false);
-    }
-  };
   return (
     <section id="contact" className="py-32 relative overflow-hidden">
+      {/* Background Glows */}
       <div className="absolute top-0 left-0 w-full h-full">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         <div className="absolute bottom-1/4 right-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -93,127 +24,123 @@ export const Contact = () => {
           </span>
 
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
-            Vamos conversar sobre
-            <span className="font-serif italic font-normal text-white"> novas oportunidades.</span>
+            Vamos transformar
+            <span className="font-serif italic font-normal text-white">
+              {" "}
+              ideias em soluções.
+            </span>
           </h2>
 
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            Estou em busca de novas oportunidades na área de desenvolvimento web. Se você procura
-            alguém comprometido, em constante evolução e apaixonado por tecnologia, entre em
-            contato.
+            Aberto a novas oportunidades, projetos e conexões profissionais. Se
+            deseja conversar sobre desenvolvimento de software, tecnologia ou
+            possíveis colaborações, entre em contato.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
-          <div className="glass p-8 rounded-3xl border border-primary/30 animate-fade-in animation-delay-300">
-            <form className="space-y-6" onSubmit={handleSubmit}>
+        <div className="grid lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
+          {/* Coluna 1: Info e Status */}
+          <div className="space-y-6 animate-fade-in animation-delay-300">
+            <div className="glass rounded-3xl p-8 border border-border h-full flex flex-col justify-between">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-2">
-                  Nome
-                </label>
-                <input
-                  id="name"
-                  type="text"
-                  required
-                  placeholder="Seu nome..."
-                  value={formData.name}
-                  onChange={e => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="email" type="email" className="block text-sm font-medium mb-2">
-                  Email
-                </label>
-                <input
-                  required
-                  placeholder="seu@email.com"
-                  value={formData.email}
-                  onChange={e => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium mb-2">
-                  Mensagem
-                </label>
-                <textarea
-                  rows={5}
-                  required
-                  value={formData.message}
-                  onChange={e => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Sua mensagem..."
-                  className="w-full px-4 py-3 bg-surface rounded-xl border border-border focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all resize-none"
-                />
-              </div>
-
-              <Button className="w-full" type="submit" size="lg" disabled={isLoading}>
-                {isLoading ? (
-                  <>Enviando...</>
-                ) : (
-                  <>
-                    Enviar Mensagem
-                    <Send className="w-5 h-5" />
-                  </>
-                )}
-              </Button>
-
-              {submitStatus.type && (
-                <div
-                  className={`flex items-center gap-3
-                     p-4 rounded-xl ${
-                       submitStatus.type === "success"
-                         ? "bg-green-500/10 border border-green-500/20 text-green-400"
-                         : "bg-red-500/10 border border-red-500/20 text-red-400"
-                     }`}
-                >
-                  {submitStatus.type === "success" ? (
-                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                  ) : (
-                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                  )}
-                  <p className="text-sm">{submitStatus.message}</p>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
+                  <span className="font-medium">Aberto a oportunidades</span>
                 </div>
-              )}
-            </form>
+                <p className="text-muted-foreground text-sm mb-8">
+                  Busco oportunidades para atuar no desenvolvimento de sistemas
+                  e APIs, contribuindo na construção de aplicações modernas e
+                  escaláveis. Tenho experiência prática com projetos reais e
+                  foco em arquitetura bem estruturada, performance e boas
+                  práticas de desenvolvimento.
+                </p>
+              </div>
+
+              {/* Dados diretos */}
+              <div className="space-y-4 pt-6 border-t border-border/50">
+                <div className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  <span>Vila Velha, ES • Brasil</span>
+                </div>
+                <a
+                  href="https://wa.me/5527992362709"
+                  className="flex items-center gap-4 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <Phone className="w-5 h-5 text-primary" />
+                  <span>+55 (27) 99236-2709</span>
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Contact Info */}
-          <div className="space-y-6 animate-fade-in animation-delay-400">
-            <div className="glass rounded-3xl p-8">
-              <h3 className="text-xl font-semibold mb-6">Informações de Contato</h3>
-              <div className="space-y-4">
-                {contactInfo.map((item, i) => (
-                  <a
-                    key={i}
-                    href={item.href}
-                    className="flex items-center gap-4 p-4 rounded-xl hover:bg-surface transition-colors group"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                      <item.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <div>
-                      <div className="text-sm text-muted-foreground">{item.label}</div>
-                      <div className="font-medium">{item.value}</div>
-                    </div>
-                  </a>
-                ))}
+          {/* Coluna 2: Botões de Contato (Links Diretos) */}
+          <div className="space-y-4 animate-fade-in animation-delay-400">
+            {/* Botão de E-mail via mailto */}
+            <a
+              href="mailto:klayver7paula@gmail.com"
+              className="group glass flex items-center justify-between p-6 rounded-2xl border border-border hover:border-primary/50 transition-all duration-300"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                  <Mail className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground group-hover:text-primary transition-colors">
+                    E-mail
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    klayver7paula@gmail.com
+                  </p>
+                </div>
               </div>
-            </div>
+              <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+            </a>
 
-            {/* Availability Card */}
-            <div className="glass rounded-3xl p-8 border border-primary/30">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                <span className="font-medium">Disponível para Trabalhar</span>
+            {/* Botão do LinkedIn */}
+            <a
+              href="https://www.linkedin.com/in/klayver-paula-martins/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group glass flex items-center justify-between p-6 rounded-2xl border border-border hover:border-[#0A66C2]/50 transition-all duration-300"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center group-hover:bg-[#0A66C2]/10 transition-colors">
+                  <Linkedin className="w-6 h-6 text-muted-foreground group-hover:text-[#0A66C2] transition-colors" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground group-hover:text-[#0A66C2] transition-colors">
+                    LinkedIn
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Conecte-se comigo
+                  </p>
+                </div>
               </div>
-              <p className="text-muted-foreground text-sm">
-                Estou aberto a novas oportunidades e projetos interessantes. Se você precisa de um
-                desenvolvedor full stack, backend ou frontend, vamos conversar!
-              </p>
-            </div>
+              <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-[#0A66C2] group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+            </a>
+
+            {/* Botão do GitHub */}
+            <a
+              href="https://github.com/klayver-dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group glass flex items-center justify-between p-6 rounded-2xl border border-border hover:border-white/50 transition-all duration-300"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center group-hover:bg-white/10 transition-colors">
+                  <Github className="w-6 h-6 text-muted-foreground group-hover:text-white transition-colors" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-foreground group-hover:text-white transition-colors">
+                    GitHub
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Veja meus repositórios
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-white group-hover:-translate-y-1 group-hover:translate-x-1 transition-all" />
+            </a>
           </div>
         </div>
       </div>

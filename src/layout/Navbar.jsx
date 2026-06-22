@@ -3,9 +3,12 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const navLinks = [
+  { href: "#home", label: "Home" },
   { href: "#about", label: "Sobre" },
   { href: "#projects", label: "Projetos" },
   { href: "#experience", label: "Experiência" },
+  { href: "#certificates", label: "Certificados" },
+  { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contato" },
 ];
 
@@ -30,7 +33,10 @@ export const Navbar = () => {
       }  z-50`}
     >
       <nav className="container mx-auto px-6 flex items-center justify-between">
-        <a href="#" className="text-xl font-bold tracking-tight hover:text-primary">
+        <a
+          href="#"
+          className="text-xl font-bold tracking-tight hover:text-primary"
+        >
           <span className="text-primary">Klayver</span> Martins
         </a>
 
@@ -57,7 +63,7 @@ export const Navbar = () => {
         {/* Mobile Menu Button */}
         <button
           className="md:hidden p-2 text-foreground cursor-pointer"
-          onClick={() => setIsMobileMenuOpen(prev => !prev)}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
         >
           {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>

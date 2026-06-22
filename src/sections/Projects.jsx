@@ -1,48 +1,20 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
-/* const projects = [
+const projects = [
   {
-    title: "Fintech Dashboard",
+    title: "Ordem dos livros",
     description:
-      "A comprehensive financial analytics platform with real-time data visualization, portfolio management, and AI-powered insights.",
-    image: "/projects/project1.png",
-    tags: ["React", "Typescript", "NodeJS"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "E-Commerce Platform",
-    description:
-      "A full-featured e-commerce solution with inventory management, payment processing, and analytics dashboard.",
-    image: "/projects/project2.png",
-    tags: ["Next.js", "Stripe", "PostgreSQL", "Tailwind"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "AI Writing Assistant",
-    description:
-      "An intelligent writing tool powered by GPT-4, helping users create better content faster.",
-    image: "/projects/project3.png",
-    tags: ["React", "OpenAI", "Python", "FastAPI"],
-    link: "#",
-    github: "#",
-  },
-  {
-    title: "Project Management Tool",
-    description:
-      "A collaborative workspace for teams with real-time updates, task tracking, and integrations.",
-    image: "/projects/project4.png",
-    tags: ["Next.js", "Socket.io", "MongoDB", "Redis"],
-    link: "#",
-    github: "#",
+      "Plataforma web desenvolvida para auxiliar leitores a descobrirem a ordem correta de leitura de séries, sagas e obras literárias. O sistema centraliza informações sobre autores, coleções e publicações, facilitando a consulta da ordem cronológica e de publicação de forma rápida e organizada.",
+    image: "/projects/ordem.jpg",
+    tags: ["Svelte", "Typescript"],
+    link: "https://ordem-dos-livros-kappa.vercel.app",
+    github: "https://github.com/klayver-dev/ordem-dos-livros",
   },
 ];
-*/
 
 export const Projects = () => {
   return (
-    <section id="projects" className="py-32 relative overflow-hidden">
+    <section id="projects" className="py-24 relative overflow-hidden">
       {/* Bg glows */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
@@ -57,17 +29,17 @@ export const Projects = () => {
             Soluções que unem
             <span className="font-serif italic font-normal text-white">
               {" "}
-              design e funcionalidade.
+              tecnologia e resultados
             </span>
           </h2>
 
           <p className="text-muted-foreground animate-fade-in animation-delay-200">
-            Alguns dos projetos desenvolvidos por mim, incluindo sistemas web, interfaces modernas e
-            aplicações focadas em performance, usabilidade e experiência do usuário.
+            Projetos que refletem minha experiência no desenvolvimento de
+            aplicações web e sistemas, com foco em qualidade, desempenho,
+            usabilidade e construção de soluções eficientes.
           </p>
         </div>
 
-        {/*
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, idx) => (
             <div
@@ -114,7 +86,9 @@ export const Projects = () => {
                    group-hover:-translate-y-1 transition-all"
                   />
                 </div>
-                <p className="text-muted-foreground text-sm">{project.description}</p>
+                <p className="text-muted-foreground text-sm">
+                  {project.description}
+                </p>
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag, tagIdx) => (
                     <span
@@ -136,7 +110,6 @@ export const Projects = () => {
             <ArrowUpRight className="w-5 h-5" />
           </AnimatedBorderButton>
         </div>
-        */}
       </div>
     </section>
   );
