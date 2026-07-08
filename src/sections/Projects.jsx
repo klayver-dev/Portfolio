@@ -1,25 +1,275 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { useState, useEffect } from "react";
+import {
+  ArrowUpRight,
+  Github,
+  ChevronLeft,
+  ChevronRight,
+  X,
+  Maximize2,
+} from "lucide-react";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
+
 const projects = [
   {
     title: "Ordem dos livros",
     description:
       "Plataforma web desenvolvida para auxiliar leitores a descobrirem a ordem correta de leitura de séries, sagas e obras literárias. O sistema centraliza informações sobre autores, coleções e publicações, facilitando a consulta da ordem cronológica e de publicação de forma rápida e organizada.",
-    image: "/projects/ordem.jpg",
-    tags: ["Svelte", "Typescript"],
-    link: "https://ordem-dos-livros-kappa.vercel.app",
+    images: ["/projects/ordem.jpg"],
+    tags: [
+      {
+        name: "Svelte",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg",
+      },
+      {
+        name: "Tailwind",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      },
+      {
+        name: "TypeScript",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "Git",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+      },
+      {
+        name: "GitHub",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+      },
+    ],
+    link: "https://ordem-dos-livros-br.vercel.app/",
     github: "https://github.com/klayver-dev/ordem-dos-livros",
+  },
+  {
+    title: "Dev store",
+    description:
+      "Plataforma de e-commerce desenvolvida com Next.js (App Router), que simula uma loja virtual com vitrine de produtos, catálogo, busca, carrinho e páginas de detalhes. O projeto foca em uma interface moderna e responsiva, com navegação otimizada e boa organização de componentes, aplicando boas práticas do ecossistema React.",
+    images: [
+      "/projects/devstore-home.jpg",
+      "/projects/devstore-product.jpg",
+      "/projects/devstore-search.jpg",
+    ],
+    tags: [
+      {
+        name: "Next.js",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "Tailwind",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      },
+      {
+        name: "TypeScript",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "Shadcn UI",
+        svg: "https://images.seeklogo.com/logo-png/51/2/shadcn-ui-logo-png_seeklogo-519786.png",
+      },
+      {
+        name: "Git",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+      },
+      {
+        name: "GitHub",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+      },
+    ],
+    link: "https://devstore-web.vercel.app",
+    github: "https://github.com/klayver-dev/devstore",
   },
 ];
 
+const ProjectCard = ({ project, idx, onOpenImage }) => {
+  const [currentImgIndex, setCurrentImgIndex] = useState(0);
+
+  const nextImage = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImgIndex((prev) =>
+      prev === project.images.length - 1 ? 0 : prev + 1,
+    );
+  };
+
+  const prevImage = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setCurrentImgIndex((prev) =>
+      prev === 0 ? project.images.length - 1 : prev - 1,
+    );
+  };
+
+  return (
+    <div
+      className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1 flex flex-col"
+      style={{ animationDelay: `${(idx + 1) * 100}ms` }}
+    >
+      <div
+        className="relative overflow-hidden aspect-video bg-surface/30 flex items-center justify-center cursor-pointer"
+        onClick={() => onOpenImage(project.images, currentImgIndex)}
+      >
+        {project.images.map((img, i) => (
+          <img
+            key={i}
+            src={img}
+            alt={`${project.title} - Imagem ${i + 1}`}
+            // AQUI ESTÁ A MUDANÇA: object-fill garante que a imagem ocupe 100% da largura e altura sem cortar nada (estica/achata se necessário).
+            className={`absolute inset-0 w-full h-full object-fill transition-all duration-700 ${
+              i === currentImgIndex
+                ? "opacity-100 group-hover:scale-105 z-0"
+                : "opacity-0 z-[-1]"
+            }`}
+          />
+        ))}
+
+        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-80 z-10 pointer-events-none transition-opacity group-hover:opacity-100" />
+
+        {/* Botões do Carrossel */}
+        {project.images.length > 1 && (
+          <>
+            <button
+              onClick={prevImage}
+              className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={nextImage}
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            {/* Dots */}
+            <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5 z-30">
+              {project.images.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === currentImgIndex ? "w-4 bg-white" : "w-1.5 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
+          </>
+        )}
+
+        <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-20 pointer-events-none">
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenImage(project.images, currentImgIndex);
+            }}
+            className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
+          >
+            <Maximize2 className="w-5 h-5" />
+          </button>
+
+          <a
+            href={project.link}
+            target="_blank"
+            onClick={(e) => e.stopPropagation()}
+            className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
+          >
+            <ArrowUpRight className="w-5 h-5" />
+          </a>
+          <a
+            href={project.github}
+            target="_blank"
+            onClick={(e) => e.stopPropagation()}
+            className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
+          >
+            <Github className="w-5 h-5" />
+          </a>
+        </div>
+      </div>
+
+      <div className="p-6 space-y-4 flex-1 flex flex-col">
+        <div className="flex items-start justify-between">
+          <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
+            {project.title}
+          </h3>
+          <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+        </div>
+        <p className="text-muted-foreground text-sm flex-1">
+          {project.description}
+        </p>
+
+        {/* Tecnologias */}
+        <div className="flex flex-wrap gap-3 pt-2">
+          {project.tags.map((tech, techIdx) => (
+            <div
+              key={techIdx}
+              className="flex items-center gap-2 px-3 py-2 rounded-lg bg-surface border border-border/50 hover:border-primary/50 transition-colors tech-group"
+            >
+              {tech.svg && (
+                <img
+                  src={tech.svg}
+                  alt={tech.name}
+                  className={`w-4 h-4 object-contain transition-transform duration-300 hover:scale-110 ${
+                    tech.name === "GitHub" ? "invert" : ""
+                  }`}
+                  onError={(e) => {
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              )}
+              <span className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground">
+                {tech.name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const Projects = () => {
+  const [lightbox, setLightbox] = useState({
+    isOpen: false,
+    images: [],
+    index: 0,
+  });
+
+  useEffect(() => {
+    if (lightbox.isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [lightbox.isOpen]);
+
+  const openLightbox = (images, index) => {
+    setLightbox({ isOpen: true, images, index });
+  };
+
+  const closeLightbox = () => {
+    setLightbox({ ...lightbox, isOpen: false });
+  };
+
+  const nextLightboxImage = () => {
+    setLightbox((prev) => ({
+      ...prev,
+      index: prev.index === prev.images.length - 1 ? 0 : prev.index + 1,
+    }));
+  };
+
+  const prevLightboxImage = () => {
+    setLightbox((prev) => ({
+      ...prev,
+      index: prev.index === 0 ? prev.images.length - 1 : prev.index - 1,
+    }));
+  };
+
   return (
     <section id="projects" className="py-24 relative overflow-hidden">
-      {/* Bg glows */}
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
       <div className="container mx-auto px-6 relative z-10">
-        {/* Section Header */}
         <div className="text-center mx-auto max-w-3xl mb-16">
           <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
             Projetos
@@ -42,65 +292,12 @@ export const Projects = () => {
 
         <div className="grid md:grid-cols-2 gap-8">
           {projects.map((project, idx) => (
-            <div
+            <ProjectCard
               key={idx}
-              className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1"
-              style={{ animationDelay: `${(idx + 1) * 100}ms` }}
-            >
-              <div className="relative overflow-hidden aspect-video">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                <div
-                  className="absolute inset-0 
-                bg-gradient-to-t from-card via-card/50
-                 to-transparent opacity-60"
-                />
-                <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <a
-                    href={project.link}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <ArrowUpRight className="w-5 h-5" />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all"
-                  >
-                    <Github className="w-5 h-5" />
-                  </a>
-                </div>
-              </div>
-
-              <div className="p-6 space-y-4">
-                <div className="flex items-start justify-between">
-                  <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-                    {project.title}
-                  </h3>
-                  <ArrowUpRight
-                    className="w-5 h-5 
-                  text-muted-foreground group-hover:text-primary
-                   group-hover:translate-x-1 
-                   group-hover:-translate-y-1 transition-all"
-                  />
-                </div>
-                <p className="text-muted-foreground text-sm">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {project.tags.map((tag, tagIdx) => (
-                    <span
-                      key={tagIdx}
-                      className="px-4 py-1.5 rounded-full bg-surface text-xs font-medium border border-border/50 text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+              project={project}
+              idx={idx}
+              onOpenImage={openLightbox}
+            />
           ))}
         </div>
 
@@ -111,6 +308,55 @@ export const Projects = () => {
           </AnimatedBorderButton>
         </div>
       </div>
+
+      {/* --- MODAL DA IMAGEM EM TELA CHEIA --- */}
+      {lightbox.isOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-12 animate-fade-in backdrop-blur-sm">
+          <button
+            onClick={closeLightbox}
+            className="absolute top-4 right-4 md:top-8 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
+          >
+            <X className="w-6 h-6" />
+          </button>
+
+          {lightbox.images.length > 1 && (
+            <>
+              <button
+                onClick={prevLightboxImage}
+                className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+              <button
+                onClick={nextLightboxImage}
+                className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </>
+          )}
+
+          {/* Aqui mantive object-contain para o modal, assim a versão ampliada não distorce na tela inteira do usuário */}
+          <img
+            src={lightbox.images[lightbox.index]}
+            alt="Projeto em tela cheia"
+            className="max-w-full max-h-full object-contain rounded-lg select-none"
+          />
+
+          {lightbox.images.length > 1 && (
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2 z-50">
+              {lightbox.images.map((_, i) => (
+                <div
+                  key={i}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    i === lightbox.index ? "w-6 bg-white" : "w-2 bg-white/50"
+                  }`}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 };
