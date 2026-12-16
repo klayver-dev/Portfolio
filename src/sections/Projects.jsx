@@ -7,6 +7,7 @@ import {
   X,
   Maximize2,
 } from "lucide-react";
+import { ExpandableText } from "@/components/ExpandableText";
 import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 const projects = [
@@ -80,7 +81,7 @@ const projects = [
   },
 ];
 
-const ProjectCard = ({ project, idx, onOpenImage }) => {
+const ProjectCard = ({ project, onOpenImage }) => {
   const [currentImgIndex, setCurrentImgIndex] = useState(0);
 
   const nextImage = (e) => {
@@ -101,8 +102,7 @@ const ProjectCard = ({ project, idx, onOpenImage }) => {
 
   return (
     <div
-      className="group glass rounded-2xl overflow-hidden animate-fade-in md:row-span-1 flex flex-col"
-      style={{ animationDelay: `${(idx + 1) * 100}ms` }}
+      className="group glass rounded-2xl overflow-hidden reveal md:row-span-1 flex flex-col"
     >
       <div
         className="relative overflow-hidden aspect-video bg-surface/30 flex items-center justify-center cursor-pointer"
@@ -191,9 +191,11 @@ const ProjectCard = ({ project, idx, onOpenImage }) => {
           </h3>
           <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
         </div>
-        <p className="text-muted-foreground text-sm flex-1">
-          {project.description}
-        </p>
+        <ExpandableText
+          text={project.description}
+          limit={120}
+          className="flex-1"
+        />
 
         {/* Tecnologias */}
         <div className="flex flex-wrap gap-3 pt-2">
@@ -266,16 +268,16 @@ export const Projects = () => {
   };
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden">
+    <section id="projects" className="py-10 md:py-12 relative overflow-hidden">
       <div className="absolute top-1/4 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 left-0 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
       <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center mx-auto max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+        <div className="text-center mx-auto max-w-3xl mb-10">
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase reveal">
             Projetos
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 reveal text-secondary-foreground">
             Soluções que unem
             <span className="font-serif italic font-normal text-white">
               {" "}
@@ -283,7 +285,7 @@ export const Projects = () => {
             </span>
           </h2>
 
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          <p className="text-muted-foreground reveal">
             Projetos que refletem minha experiência no desenvolvimento de
             aplicações web e sistemas, com foco em qualidade, desempenho,
             usabilidade e construção de soluções eficientes.
@@ -295,15 +297,18 @@ export const Projects = () => {
             <ProjectCard
               key={idx}
               project={project}
-              idx={idx}
               onOpenImage={openLightbox}
             />
           ))}
         </div>
 
-        <div className="text-center mt-12 animate-fade-in animation-delay-500">
-          <AnimatedBorderButton>
-            View All Projects
+        <div className="text-center mt-8 reveal">
+          <AnimatedBorderButton
+            href="https://github.com/klayver-dev?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver todos os projetos
             <ArrowUpRight className="w-5 h-5" />
           </AnimatedBorderButton>
         </div>
@@ -311,7 +316,11 @@ export const Projects = () => {
 
       {/* --- MODAL DA IMAGEM EM TELA CHEIA --- */}
       {lightbox.isOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-12 animate-fade-in backdrop-blur-sm">
+        <div
+          data-lenis-prevent
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 md:p-12 animate-fade-in backdrop-blur-sm"
+
+        >
           <button
             onClick={closeLightbox}
             className="absolute top-4 right-4 md:top-8 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"

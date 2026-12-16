@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { usePageMotion } from "@/hooks/usePageMotion";
 import { Navbar } from "@/layout/Navbar";
 import { Hero } from "@/sections/Hero";
 import { About } from "@/sections/About";
@@ -9,8 +11,14 @@ import { Certificates } from "./sections/Certificates";
 import { Skills } from "./sections/Skills";
 
 function App() {
+  const pageRef = useRef(null);
+  usePageMotion(pageRef);
+
   return (
-    <div className="min-h-screen overflow-x-hidden bg-background text-foreground">
+    <div
+      ref={pageRef}
+      className="min-h-screen overflow-x-clip bg-background text-foreground"
+    >
       <Navbar />
       <main>
         <Hero />

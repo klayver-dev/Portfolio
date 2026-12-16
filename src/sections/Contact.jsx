@@ -6,10 +6,11 @@ import {
   Github,
   ArrowUpRight,
 } from "lucide-react";
+import { ExpandableText } from "@/components/ExpandableText";
 
 export const Contact = () => {
   return (
-    <section id="contact" className="py-32 relative overflow-hidden">
+    <section id="contact" className="py-10 md:py-12 relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-0 left-0 w-full h-full">
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -18,12 +19,12 @@ export const Contact = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase reveal">
             Contato
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 reveal text-secondary-foreground">
             Vamos transformar
             <span className="font-serif italic font-normal text-white">
               {" "}
@@ -31,7 +32,7 @@ export const Contact = () => {
             </span>
           </h2>
 
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          <p className="text-muted-foreground reveal">
             Aberto a novas oportunidades, projetos e conexões profissionais. Se
             deseja conversar sobre desenvolvimento de software, tecnologia ou
             possíveis colaborações, entre em contato.
@@ -40,20 +41,18 @@ export const Contact = () => {
 
         <div className="grid lg:grid-cols-2 gap-12 max-w-4xl mx-auto">
           {/* Coluna 1: Info e Status */}
-          <div className="space-y-6 animate-fade-in animation-delay-300">
+          <div className="space-y-6 reveal">
             <div className="glass rounded-3xl p-8 border border-border h-full flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
                   <span className="font-medium">Aberto a oportunidades</span>
                 </div>
-                <p className="text-muted-foreground text-sm mb-8">
-                  Busco oportunidades para atuar no desenvolvimento de sistemas
-                  e APIs, contribuindo na construção de aplicações modernas e
-                  escaláveis. Tenho experiência prática com projetos reais e
-                  foco em arquitetura bem estruturada, performance e boas
-                  práticas de desenvolvimento.
-                </p>
+                <ExpandableText
+                  text="Busco oportunidades para atuar no desenvolvimento de sistemas e APIs, contribuindo na construção de aplicações modernas e escaláveis. Tenho experiência prática com projetos reais e foco em arquitetura bem estruturada, performance e boas práticas de desenvolvimento."
+                  limit={130}
+                  className="mb-8"
+                />
               </div>
 
               {/* Dados diretos */}
@@ -74,7 +73,7 @@ export const Contact = () => {
           </div>
 
           {/* Coluna 2: Botões de Contato (Links Diretos) */}
-          <div className="space-y-4 animate-fade-in animation-delay-400">
+          <div className="space-y-4 reveal">
             {/* Botão de E-mail via mailto */}
             <a
               href="mailto:klayver7paula@gmail.com"

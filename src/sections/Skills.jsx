@@ -174,19 +174,19 @@ export const Skills = () => {
   };
 
   return (
-    <section id="skills" className="py-32 relative overflow-hidden">
+    <section id="skills" className="py-10 md:py-12 relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-1/2 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
       <div className="absolute bottom-0 left-1/4 w-64 h-64 bg-highlight/5 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="text-center mx-auto max-w-3xl mb-12">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+        <div className="text-center mx-auto max-w-3xl mb-10">
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase reveal">
             Habilidades
           </span>
 
-          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4 reveal text-secondary-foreground">
             Tecnologias que
             <span className="font-serif italic font-normal text-white">
               {" "}
@@ -197,14 +197,13 @@ export const Skills = () => {
 
         {/* Dropdowns / Accordion - Versão Compacta */}
         <div className="max-w-2xl mx-auto space-y-3">
-          {skillCategories.map((category, idx) => {
+          {skillCategories.map((category) => {
             const isOpen = openCategory === category.id;
 
             return (
               <div
                 key={category.id}
-                className="glass rounded-xl border border-border overflow-hidden animate-fade-in transition-all duration-300 hover:border-primary/30"
-                style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                className="glass rounded-xl border border-border overflow-hidden reveal transition-colors duration-300 hover:border-primary/30"
               >
                 {/* Header Slim */}
                 <button

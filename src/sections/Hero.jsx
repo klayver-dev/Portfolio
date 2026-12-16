@@ -2,29 +2,13 @@ import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/Button";
 import {
   ArrowRight,
-  ChevronDown,
   Github,
   Linkedin,
   Download,
 } from "lucide-react";
+import { totalYears } from "@/data/experiences";
+import { TechMarquee } from "@/components/TechMarquee";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
-
-const skills = [
-  "HTML",
-  "CSS",
-  "Tailwind CSS",
-  "JavaScript",
-  "TypeScript",
-  "React",
-  "Next.js",
-  "Node.js",
-  "Nest.js",
-  "PHP",
-  "MySQL",
-  "SQL",
-  "Git",
-  "APIs REST",
-];
 
 const roles = ["Full Stack", "Front-End", "Back-End"];
 
@@ -101,11 +85,11 @@ export const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
+      <div className="container mx-auto px-6 pt-32 pb-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
-            <div className="animate-fade-in">
+            <div className="reveal">
               <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary font-medium">
                 <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
                 Disponível para novos desafios
@@ -114,33 +98,33 @@ export const Hero = () => {
 
             {/* Headline */}
             <div className="space-y-4">
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
+              <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight reveal text-secondary-foreground">
                 <span className="text-primary glow-text font-serif italic font-normal text-white block mt-2">
                   Klayver Martins
                 </span>
               </h1>
 
               {/* Linha Atuando Como */}
-              <div className="text-xl md:text-2xl font-medium text-muted-foreground flex items-center flex-wrap gap-x-2 min-h-[40px] animate-fade-in animation-delay-200">
+              <div className="text-xl md:text-2xl font-medium text-muted-foreground flex items-center flex-wrap gap-x-2 min-h-[40px] reveal">
                 <span>Áreas de Atuação:</span>
                 <span className="text-primary font-semibold border-r-2 border-primary pr-1 animate-pulse">
                   {currentText}
                 </span>
               </div>
 
-              <p className="text-base md:text-lg text-muted-foreground max-w-xl animate-fade-in animation-delay-300 leading-relaxed">
-                Graduando em Ciências da Computação. Desenvolvedor Full Stack
-                com experiência no desenvolvimento de aplicações web, APIs REST
-                e sistemas escaláveis utilizando Next.js, React, Node.js,
-                NestJS, TypeScript, JavaScript, SQL e MySQL. Possuo
-                conhecimentos em arquitetura de software, integração de APIs,
-                bancos de dados e versionamento com Git.
+              <p className="text-base md:text-lg text-zinc-400 max-w-lg reveal leading-relaxed">
+                Graduando em Ciências da Computação. Desenvolvo aplicações web e
+                APIs com PHP, React, Next.js e Node.js.
               </p>
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 animate-fade-in animation-delay-300">
-              <a href="#contact">
+            <div className="flex flex-wrap gap-4 reveal">
+              <a
+                href="https://wa.me/5527992362709"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button size="lg" className="flex items-center gap-2">
                   Contato <ArrowRight className="w-5 h-5" />
                 </Button>
@@ -152,7 +136,7 @@ export const Hero = () => {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-4 animate-fade-in animation-delay-400">
+            <div className="flex items-center gap-4 reveal">
               <span className="text-sm text-muted-foreground">Me siga: </span>
               {[
                 { icon: Github, href: "https://github.com/klayver-dev" },
@@ -175,7 +159,7 @@ export const Hero = () => {
           </div>
 
           {/* Right Column - Profile Image (Tamanho reduzido para max-w-sm) */}
-          <div className="relative animate-fade-in animation-delay-300">
+          <div className="relative reveal">
             <div className="relative max-w-sm mx-auto">
               <div
                 className="absolute inset-0 
@@ -190,20 +174,26 @@ export const Hero = () => {
                   className="w-full aspect-[4/5] object-cover rounded-2xl"
                 />
 
-                {/* Floating Badge */}
-                <div className="absolute -bottom-4 -right-4 glass rounded-xl px-4 py-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-sm font-medium">
-                      Disponível para trabalhar
+                {/* Rodapé do card: experiência e disponibilidade */}
+                <div className="grid grid-cols-2 divide-x divide-border px-2 pt-5 pb-4">
+                  <div className="flex items-center justify-center gap-3 pr-2">
+                    <span className="text-3xl font-bold tracking-tight text-primary">
+                      {totalYears}+
+                    </span>
+                    <span className="text-xs leading-snug text-zinc-400">
+                      anos de
+                      <br />
+                      experiência
                     </span>
                   </div>
-                </div>
-                {/* Stats Badge */}
-                <div className="absolute -top-4 -left-4 glass rounded-xl px-4 py-3 animate-float animation-delay-500">
-                  <div className="text-2xl font-bold text-primary">2+</div>
-                  <div className="text-xs text-zinc-200">
-                    Anos de experiência
+                  <div className="flex items-center justify-center gap-3 pl-2">
+                    <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-green-500 ring-4 ring-green-500/20" />
+                    <span className="text-xs leading-snug text-zinc-400">
+                      <span className="block text-sm font-semibold text-primary">
+                        Disponível
+                      </span>
+                      para trabalhar
+                    </span>
                   </div>
                 </div>
               </div>
@@ -211,44 +201,10 @@ export const Hero = () => {
           </div>
         </div>
 
-        {/* Skills Section */}
-        <div className="mt-20 animate-fade-in animation-delay-600">
-          <p className="text-sm text-muted-foreground mb-6 text-center">
-            Tecnologias com experiência
-          </p>
-          <div className="relative overflow-hidden">
-            <div
-              className="absolute left-0 top-0 bottom-0 w-32
-              bg-gradient-to-r from-background to-transparent z-10"
-            />
-            <div
-              className="absolute right-0 top-0 bottom-0 w-32
-              bg-gradient-to-l from-background to-transparent z-10"
-            />
-            <div className="flex animate-marquee">
-              {[...skills, ...skills].map((skill, idx) => (
-                <div key={idx} className="flex-shrink-0 px-8 py-4">
-                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
-                    {skill}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
+        {/* Faixa de tecnologias */}
+        <div className="mt-16 reveal">
+          <TechMarquee />
         </div>
-      </div>
-
-      <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 
-        animate-fade-in animation-delay-800"
-      >
-        <a
-          href="#about"
-          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-        >
-          <span className="text-xs uppercase tracking-wider">Rolar</span>
-          <ChevronDown className="w-6 h-6 animate-bounce" />
-        </a>
       </div>
     </section>
   );

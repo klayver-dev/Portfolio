@@ -461,26 +461,26 @@ export const Certificates = () => {
   };
 
   return (
-    <section id="certificates" className="py-24 relative overflow-hidden">
+    <section id="certificates" className="py-10 md:py-12 relative overflow-hidden">
       {/* Brilhos de Fundo */}
       <div className="absolute top-1/3 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
       <div className="absolute bottom-1/3 right-0 w-80 h-80 bg-highlight/5 rounded-full blur-3xl translate-x-1/2" />
 
       <div className="container mx-auto px-4 sm:px-6 relative z-10 max-w-7xl">
         {/* Cabeçalho da Seção */}
-        <div className="text-center mx-auto max-w-3xl mb-12 sm:mb-16">
-          <span className="text-secondary-foreground text-xs sm:text-sm font-medium tracking-wider uppercase animate-fade-in">
+        <div className="text-center mx-auto max-w-3xl mb-8 sm:mb-10">
+          <span className="text-secondary-foreground text-xs sm:text-sm font-medium tracking-wider uppercase reveal">
             Qualificações
           </span>
 
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-4 sm:mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-4 mb-4 sm:mb-6 reveal text-secondary-foreground">
             Meus{" "}
             <span className="font-serif italic font-normal text-white">
               certificados.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base text-muted-foreground animate-fade-in animation-delay-200 px-4">
+          <p className="text-sm sm:text-base text-muted-foreground reveal px-4">
             Especializações e certificações organizadas pelas plataformas onde
             consolidei meus estudos.
           </p>
@@ -488,14 +488,13 @@ export const Certificates = () => {
 
         {/* Dropdowns com Carrossel embutido */}
         <div className="max-w-6xl mx-auto space-y-4">
-          {Object.entries(groupedCertificates).map(([issuer, certs], idx) => {
+          {Object.entries(groupedCertificates).map(([issuer, certs]) => {
             const isOpen = openGroup === issuer;
 
             return (
               <div
                 key={issuer}
-                className="glass rounded-xl border border-border overflow-hidden animate-fade-in transition-all duration-300 hover:border-primary/30"
-                style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                className="glass rounded-xl border border-border overflow-hidden reveal transition-colors duration-300 hover:border-primary/30"
               >
                 {/* Cabeçalho do Dropdown */}
                 <button
@@ -665,6 +664,7 @@ export const Certificates = () => {
       {/* MODAL LIGHTBOX (Abre a foto em tela cheia) */}
       {lightboxImage && (
         <div
+          data-lenis-prevent
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95 p-4 sm:p-8 animate-fade-in backdrop-blur-sm"
           onClick={() => setLightboxImage(null)}
         >

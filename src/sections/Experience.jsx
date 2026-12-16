@@ -1,61 +1,23 @@
-const experiences = [
-  {
-    period: "2024 — 2025",
-    role: "Desenvolvedor de Software",
-    company: "WON",
-    description:
-      "Responsável pela manutenção e evolução de sites, sistemas web e APIs, atuando no desenvolvimento de funcionalidades, correção de problemas e implementação de melhorias. Participei do levantamento de requisitos e acompanhamento de demandas, contribuindo para a entrega de soluções alinhadas às necessidades dos clientes e do negócio.",
-    technologies: [
-      {
-        name: "HTML5",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-      },
-      {
-        name: "CSS3",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-      },
-      {
-        name: "Tailwind",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
-      },
-      {
-        name: "JavaScript",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-      },
-      {
-        name: "PHP",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-      },
-      {
-        name: "MySQL",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-      },
-      {
-        name: "APIs REST",
-        svg: "https://miro.medium.com/1*J3G3akaMpUOLegw0p0qthA.png",
-      },
-      {
-        name: "Git",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-      },
-    ],
-    current: false,
-  },
-];
+import {
+  experiences,
+  formatDuration,
+  formatPeriod,
+} from "@/data/experiences";
+import { ExpandableText } from "@/components/ExpandableText";
 
 export const Experience = () => {
   return (
-    <section id="experience" className="py-32 relative overflow-hidden">
+    <section id="experience" className="py-10 md:py-12 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2" />
 
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
-        <div className="max-w-3xl mb-16">
-          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase animate-fade-in">
+        <div className="max-w-3xl mb-10">
+          <span className="text-secondary-foreground text-sm font-medium tracking-wider uppercase reveal">
             Experiência
           </span>
 
-          <h2 className="text-xl md:text-5xl font-bold mt-4 mb-6 animate-fade-in animation-delay-100 text-secondary-foreground">
+          <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 reveal text-secondary-foreground">
             Atuação prática
             <span className="font-serif italic font-normal text-white">
               {" "}
@@ -63,7 +25,7 @@ export const Experience = () => {
             </span>
           </h2>
 
-          <p className="text-muted-foreground animate-fade-in animation-delay-200">
+          <p className="text-muted-foreground reveal">
             Minha trajetória na tecnologia, reunindo experiência profissional,
             projetos desenvolvidos e a busca contínua por evolução técnica e
             crescimento na área de software.
@@ -79,13 +41,16 @@ export const Experience = () => {
             {experiences.map((exp, idx) => (
               <div
                 key={idx}
-                className="relative grid md:grid-cols-2 gap-8 animate-fade-in"
-                style={{ animationDelay: `${(idx + 1) * 150}ms` }}
+                className="relative grid md:grid-cols-2 gap-8 reveal"
               >
                 {/* Timeline Dot */}
-                <div className="absolute left-0 md:left-1/2 top-0 w-3 h-3 bg-primary rounded-full -translate-x-1/2 ring-4 ring-background z-10">
-                  {exp.current && (
-                    <span className="absolute inset-0 rounded-full bg-primary animate-ping opacity-75" />
+                <div
+                  className={`absolute left-0 md:left-1/2 top-0 w-3 h-3 rounded-full -translate-x-1/2 ring-4 ring-background z-10 ${
+                    exp.end ? "bg-zinc-500" : "bg-green-500"
+                  }`}
+                >
+                  {!exp.end && (
+                    <span className="absolute inset-0 rounded-full bg-green-500 animate-ping opacity-75" />
                   )}
                 </div>
 
@@ -98,18 +63,30 @@ export const Experience = () => {
                   }`}
                 >
                   <div className="glass p-6 rounded-2xl border border-border hover:border-foreground/30 transition-all duration-500">
-                    <span className="text-sm text-primary font-medium">
-                      {exp.period}
-                    </span>
-                    <h3 className="text-xl font-semibold mt-2">{exp.role}</h3>
-                    <p className="text-muted-foreground">{exp.company}</p>
-                    <p className="text-sm text-muted-foreground mt-4">
-                      {exp.description}
+                    <img
+                      src={exp.logo}
+                      alt={exp.company}
+                      className={`h-9 w-auto max-w-[160px] object-contain ${
+                        idx % 2 === 0 ? "md:ml-auto" : ""
+                      }`}
+                    />
+                    <h3 className="text-xl font-semibold mt-5">{exp.role}</h3>
+                    <p className="text-sm text-zinc-300 mt-1">
+                      {formatPeriod(exp)} · {formatDuration(exp)}
                     </p>
+                    <p className="text-sm text-zinc-400 mt-1">{exp.location}</p>
+                    {exp.description && (
+                      <ExpandableText
+                        text={exp.description}
+                        details={exp.details}
+                        limit={220}
+                        className="mt-4"
+                      />
+                    )}
 
                     {/* Renderização das Tecnologias Atualizada */}
                     <div
-                      className={`flex flex-wrap gap-2 mt-4 ${
+                      className={`flex flex-wrap gap-2 mt-4 empty:hidden ${
                         idx % 2 === 0 ? "md:justify-end" : ""
                       }`}
                     >
@@ -123,7 +100,7 @@ export const Experience = () => {
                               src={tech.svg}
                               alt={tech.name}
                               className={`w-4 h-4 object-contain transition-transform duration-300 group-hover:scale-110 ${
-                                tech.name === "GitHub" ? "invert" : ""
+                                ["Next.js", "Prisma", "GitHub"].includes(tech.name) ? "invert" : ""
                               }`}
                               onError={(e) => {
                                 e.currentTarget.style.display = "none";

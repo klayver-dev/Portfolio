@@ -1,75 +1,63 @@
+import { totalYears } from "@/data/experiences";
+
+const highlights = [
+  {
+    value: `${totalYears}+ anos`,
+    label: "criando sistemas web que rodam no dia a dia de empresas reais",
+  },
+  {
+    value: "+32 mil",
+    label: "cadastros de clientes reunidos em um só sistema, com menos trabalho manual",
+  },
+  {
+    value: "Computação",
+    label: "Teoria na base, código na prática. Graduação em andamento na Estácio",
+  },
+];
+
 export const About = () => {
   return (
-    <section id="about" className="py-32 relative overflow-hidden">
+    <section id="about" className="py-10 md:py-12 relative overflow-hidden">
       {/* Background Glows */}
       <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
         <div className="absolute top-1/3 left-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl -translate-x-1/2" />
         <div className="absolute bottom-1/3 right-0 w-96 h-96 bg-highlight/5 rounded-full blur-3xl translate-x-1/2" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10 max-w-7xl">
-        <div className="grid lg:grid-cols-12 gap-16 items-start">
-          {/* Coluna Esquerda - Fixa (Sticky) */}
-          <div className="lg:col-span-5 lg:sticky lg:top-32 space-y-5">
-            <div className="space-y-6">
-              <div className="animate-fade-in">
-                <span className="text-secondary-foreground text-sm font-bold tracking-widest uppercase flex items-center gap-4">
-                  <span className="w-8 h-[2px] bg-primary rounded-full"></span>
-                  Sobre mim
-                </span>
-              </div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+          <div className="space-y-5">
+            <span className="text-secondary-foreground text-sm font-bold tracking-widest uppercase flex items-center gap-4 reveal">
+              <span className="w-8 h-[2px] bg-primary rounded-full"></span>
+              Sobre mim
+            </span>
 
-              <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight animate-fade-in animation-delay-100 text-secondary-foreground">
-                Transformando ideias
-                <span className="block font-serif italic font-normal text-white mt-2">
-                  {" "}
-                  em software.
-                </span>
-              </h2>
-            </div>
-
-            {/* Citação em destaque */}
-            <div className="glass rounded-3xl p-8 border border-primary/20 relative animate-fade-in animation-delay-300">
-              <div className="absolute top-5.5 left-3 text-6xl text-primary/20 font-serif">
-                "
-              </div>
-              <p className="text-lg font-medium italic text-foreground relative z-10 leading-relaxed">
-                Desenvolver soluções modernas e bem estruturadas, aplicando boas
-                práticas de engenharia de software para criar produtos
-                confiáveis, escaláveis e de qualidade.
-              </p>
-            </div>
+            <h2 className="text-4xl md:text-5xl font-bold leading-tight reveal text-secondary-foreground">
+              Transformando ideias
+              <span className="block font-serif italic font-normal text-white mt-1">
+                em software.
+              </span>
+            </h2>
           </div>
 
-          {/* Coluna Direita - Biografia */}
-          <div className="lg:col-span-7 space-y-6 text-zinc-400 text-lg leading-relaxed animate-fade-in animation-delay-200 pt-4 lg:pt-0">
-            <p className="text-foreground font-medium text-xl">
-              Sou estudante de Ciências da Computação e desenvolvedor Full
-              Stack, com experiência profissional no desenvolvimento e
-              manutenção de sistemas web, sites e integrações.
-            </p>
-
-            <p>
-              Durante minha trajetória, participei do desenvolvimento e
-              manutenção de sistemas e plataformas web para um sindicato,
-              atuando principalmente no backend com PHP e contribuindo para a
-              implementação de melhorias, correções e novas funcionalidades.
-            </p>
-
-            <p>
-              Atualmente, concentro meus estudos e projetos em tecnologias como
-              React.js, Next.js, Node.js, NestJS, JavaScript e TypeScript,
-              desenvolvendo aplicações web modernas e APIs REST.
-            </p>
-
-            <p>
-              Busco evoluir continuamente como desenvolvedor, aprofundando meus
-              conhecimentos em arquitetura de software, bancos de dados e boas
-              práticas de desenvolvimento, sempre com foco na qualidade,
-              desempenho e escalabilidade das soluções.
-            </p>
-          </div>
+          <p className="text-lg text-zinc-300 leading-relaxed reveal">
+            Sou desenvolvedor Full Stack e hoje faço parte do time da Syno. Antes,
+            passei 2 anos na WON criando sistemas web em PHP e MySQL. Também
+            desenvolvo com React, Next.js, Node.js e NestJS.
+          </p>
         </div>
+
+        <dl className="grid sm:grid-cols-3 gap-4 mt-10">
+          {highlights.map((item) => (
+            <div
+              key={item.value}
+              className="glass rounded-2xl p-6 flex flex-col-reverse justify-end gap-1 reveal"
+            >
+              <dt className="text-sm text-zinc-400">{item.label}</dt>
+              <dd className="text-2xl font-bold text-primary">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
