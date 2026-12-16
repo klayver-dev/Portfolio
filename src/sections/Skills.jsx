@@ -167,7 +167,7 @@ const skillCategories = [
 ];
 
 export const Skills = () => {
-  const [openCategory, setOpenCategory] = useState("frontend");
+  const [openCategory, setOpenCategory] = useState(null);
 
   const toggleCategory = (id) => {
     setOpenCategory((prev) => (prev === id ? null : id));

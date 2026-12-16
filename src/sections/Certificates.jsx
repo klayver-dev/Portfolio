@@ -400,9 +400,7 @@ export const Certificates = () => {
   const groupedCertificates = groupCertificatesByIssuer();
 
   // Controla qual Dropdown (sanfona) está aberto
-  const [openGroup, setOpenGroup] = useState(
-    Object.keys(groupedCertificates)[0],
-  );
+  const [openGroup, setOpenGroup] = useState(null);
 
   const toggleGroup = (issuer) => {
     setOpenGroup((prev) => (prev === issuer ? null : issuer));

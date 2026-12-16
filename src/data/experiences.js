@@ -154,8 +154,10 @@ export const formatDuration = (experience) => {
     .join(" e ");
 };
 
-// Anos completos somando todas as experiências
+// Base do contador "X+ anos": sobe 1 ano sempre em setembro.
+// É set/2024, e não jan/2024, para descontar o intervalo entre a WON e a Syno.
+const EXPERIENCE_SINCE = "2024-09";
+
 export const totalYears = Math.floor(
-  experiences.reduce((sum, experience) => sum + countMonths(experience), 0) /
-    12,
+  (toMonthIndex() - toMonthIndex(EXPERIENCE_SINCE)) / 12,
 );

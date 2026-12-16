@@ -85,7 +85,7 @@ export const Hero = () => {
       </div>
 
       {/* Content */}
-      <div className="container mx-auto px-6 pt-32 pb-12 relative z-10">
+      <div className="container mx-auto px-6 pt-20 md:pt-28 pb-12 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
@@ -119,19 +119,17 @@ export const Hero = () => {
             </div>
 
             {/* CTAs */}
-            <div className="flex flex-wrap gap-4 reveal">
-              <a
+            <div className="grid grid-cols-2 gap-3 max-w-sm reveal">
+              <Button
                 href="https://wa.me/5527992362709"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button size="lg" className="flex items-center gap-2">
-                  Contato <ArrowRight className="w-5 h-5" />
-                </Button>
-              </a>
+                Contato <ArrowRight className="w-5 h-5" />
+              </Button>
               <AnimatedBorderButton href="/curriculo-klayver.pdf" download>
                 <Download className="w-5 h-5" />
-                Download CV
+                Baixar CV
               </AnimatedBorderButton>
             </div>
 
@@ -169,7 +167,7 @@ export const Hero = () => {
               />
               <div className="relative glass rounded-3xl p-2 glow-border">
                 <img
-                  src="/foto.jpeg"
+                  src="/photo.jpeg"
                   alt="Klayver Martins"
                   className="w-full aspect-[4/5] object-cover rounded-2xl"
                 />

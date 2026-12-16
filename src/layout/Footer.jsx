@@ -1,4 +1,4 @@
-import { Github, Linkedin, Heart } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 
 const socialLinks = [
   { icon: Github, href: "https://github.com/klayver-dev", label: "GitHub" },
@@ -7,6 +7,7 @@ const socialLinks = [
     href: "https://www.linkedin.com/in/klayver-paula-martins/",
     label: "LinkedIn",
   },
+  { icon: Mail, href: "mailto:klayver7paula@gmail.com", label: "E-mail" },
 ];
 
 const footerLinks = [
@@ -21,26 +22,19 @@ const footerLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="py-12 border-t border-border">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col gap-6">
-          {/* Bloco de Cima: Menu e Redes Sociais */}
-          <div className="flex flex-col md:flex-row items-center justify-between gap-7">
-            {/* Links / Menu */}
-            <nav className="flex flex-wrap justify-center gap-6">
-              {footerLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
+    <footer className="border-t border-border bg-card/40">
+      <div className="container mx-auto px-6 pt-10 pb-6">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
+          {/* Nome e redes sociais */}
+          <div>
+            <p className="font-serif italic text-2xl text-white">
+              Klayver Martins
+            </p>
+            <p className="mt-1 text-sm text-zinc-400">
+              Desenvolvedor Full Stack · Vila Velha, ES
+            </p>
 
-            {/* Social Links */}
-            <div className="flex items-center gap-4">
+            <div className="mt-5 flex items-center gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -48,7 +42,7 @@ export const Footer = () => {
                   aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-zinc-300 transition-colors duration-300 hover:border-white/40 hover:text-white"
                 >
                   <social.icon className="w-5 h-5" />
                 </a>
@@ -56,18 +50,34 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Bloco de Baixo: Nome e Copyright (Sozinho e Centralizado) */}
-          <div className="flex flex-col items-center text-center">
-            <a
-              href="#"
-              className="text-md font-bold tracking-tight hover:opacity-80 transition-opacity"
-            >
-              <span className="text-primary">Klayver</span> Martins
-            </a>
-            <p className="text-sm text-muted-foreground">
-              © 2026 Desenvolvedor de Software.
-            </p>
-          </div>
+          {/* Menu */}
+          <nav
+            aria-label="Rodapé"
+            className="grid grid-cols-2 gap-x-12 gap-y-1 sm:grid-cols-3 md:gap-x-14"
+          >
+            {footerLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="py-1.5 text-sm text-zinc-400 transition-colors duration-300 hover:text-white"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        {/* Direitos e voltar ao topo */}
+        <div className="mt-8 flex items-center justify-between gap-4 border-t border-border pt-5">
+          <p className="text-xs text-zinc-400">
+            © {new Date().getFullYear()} Klayver Martins
+          </p>
+          <a
+            href="#home"
+            className="inline-flex items-center gap-2 py-1 text-xs font-medium text-zinc-300 transition-colors duration-300 hover:text-white"
+          >
+            Voltar ao topo <ArrowUp className="w-4 h-4" />
+          </a>
         </div>
       </div>
     </footer>

@@ -100,7 +100,7 @@ export const Navbar = () => {
             href={link.href}
             key={link.href}
             aria-current={activeHref === link.href ? "true" : undefined}
-            className={`px-3 lg:px-4 py-2 text-[15px] font-semibold transition-colors duration-300 hover:text-white ${
+            className={`rounded-full px-3 lg:px-4 py-2 text-[15px] font-semibold transition-colors duration-200 hover:bg-white/15 hover:text-white focus-visible:bg-white/15 focus-visible:outline-none ${
               activeHref === link.href ? "text-white/45" : "text-white"
             }`}
           >

@@ -1,5 +1,6 @@
 export const AnimatedBorderButton = ({
   children,
+  className = "",
   href,
   download,
   ...props
@@ -11,7 +12,7 @@ export const AnimatedBorderButton = ({
     <Tag
       {...defaultProps}
       {...props} // Repassa o onClick, onMouseEnter ou qualquer outra prop nativa automaticamente
-      className="relative inline-block bg-transparent border border-border text-foreground hover:border-primary/50 transition-all duration-1000 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed group px-8 py-4 text-lg font-medium rounded-full overflow-visible animated-border"
+      className={`relative inline-flex h-13 items-center justify-center whitespace-nowrap rounded-full border border-border bg-transparent px-6 text-base font-medium text-foreground transition-colors duration-300 hover:border-primary/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50 disabled:cursor-not-allowed group overflow-visible animated-border ${className}`}
     >
       {/* Animated SVG Border */}
       <svg
