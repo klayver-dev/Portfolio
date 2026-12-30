@@ -12,6 +12,49 @@ import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 const projects = [
   {
+    title: "Catálogo Defsilk",
+    description:
+      "Catálogo online da Defsilk, que vende embalagens personalizadas. O cliente monta o pedido no site e envia pelo WhatsApp.",
+    details: [
+      "O que construí: a loja, com busca, categorias e carrinho; o painel, com produtos, categorias e orçamentos com link público e PDF; e a API que atende os dois.",
+      "O desafio: o carrinho fica salvo no navegador, então o preço ou a disponibilidade de um produto pode mudar antes de o cliente enviar o pedido.",
+      "A solução: o site confere o carrinho com a API ao abrir e antes do envio. Remove o que saiu do catálogo, atualiza os preços e avisa o cliente.",
+    ],
+    images: ["/projects/defsilk-home.jpg", "/projects/defsilk-product.jpg"],
+    tags: [
+      {
+        name: "Next.js",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+      },
+      {
+        name: "TypeScript",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+      },
+      {
+        name: "Tailwind",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+      },
+      {
+        name: "Node.js",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+      },
+      {
+        name: "Express",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+      },
+      {
+        name: "Prisma",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+      },
+      {
+        name: "PostgreSQL",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+      },
+    ],
+    link: "https://defsilkembalagens.vercel.app",
+    github: "https://github.com/klayver-dev/front-catalogo-defsilk",
+  },
+  {
     title: "Ordem dos livros",
     description:
       "Projeto de estudo: site que mostra a ordem de leitura de séries de livros, para quem não sabe por qual começar.",
@@ -112,7 +155,7 @@ const ProjectCard = ({ project, onOpenImage }) => {
 
   return (
     <div
-      className="group glass rounded-2xl overflow-hidden reveal md:row-span-1 flex flex-col"
+      className="group glass rounded-2xl overflow-hidden reveal flex flex-col"
     >
       <div
         className="relative overflow-hidden aspect-video bg-surface/30 flex items-center justify-center cursor-pointer"
@@ -201,7 +244,7 @@ const ProjectCard = ({ project, onOpenImage }) => {
                   src={tech.svg}
                   alt={tech.name}
                   className={`w-4 h-4 object-contain transition-transform duration-300 hover:scale-110 ${
-                    tech.name === "GitHub" ? "invert" : ""
+                    ["GitHub", "Express", "Prisma"].includes(tech.name) ? "invert" : ""
                   }`}
                   onError={(e) => {
                     e.currentTarget.style.display = "none";
@@ -300,12 +343,12 @@ export const Projects = () => {
           </h2>
 
           <p className="text-muted-foreground reveal">
-            Projetos de estudo, feitos em cursos, com o código aberto no GitHub.
-            Em cada um, conto o que construí e o desafio técnico.
+            Um catálogo publicado para uma empresa e projetos de estudo, feitos em
+            cursos. Em cada um, conto o que construí e o desafio técnico.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-3 gap-6">
           {projects.map((project, idx) => (
             <ProjectCard
               key={idx}

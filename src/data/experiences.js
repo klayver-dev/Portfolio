@@ -6,14 +6,15 @@ export const experiences = [
     role: "Desenvolvedor de Software",
     company: "Lippaus",
     logo: "/lippaus.png",
-    location: "Cariacica, ES · Híbrido",
+    location: "Cariacica, ES · Híbrido · Estágio",
     description:
       "Desenvolvo as aplicações web e mobile da Lippaus, criando novas funcionalidades, corrigindo bugs e integrando as telas com as APIs.",
     details: [
-      "Interfaces web em React e Next.js e aplicativos em React Native, com TypeScript.",
-      "Validação de dados com Zod.",
-      "Uso de Docker, Git e GitHub no dia a dia.",
-      "Claude Code como ferramenta de apoio ao desenvolvimento.",
+      "Front-end web de uma plataforma B2C de pedidos para o varejo de bebidas, concluída em 12 dias, a entrega mais rápida da empresa.",
+      "Jornada completa do cliente: cadastro e login, catálogo com busca e categorias, carrinho, endereços, checkout e acompanhamento de pedidos.",
+      "Validações com Zod em cadastros e pedidos, com mensagens de erro claras para o usuário.",
+      "Claude Code como apoio na escrita e na revisão de código.",
+      "Uso de Docker e Git no dia a dia, com Conventional Commits.",
     ],
     technologies: [
       {
@@ -69,19 +70,18 @@ export const experiences = [
   {
     start: "2024-01",
     end: "2025-12",
-    role: "Desenvolvedor de Software",
+    role: "Desenvolvedor Full Stack",
     company: "WON",
     logo: "/won.png",
     location: "Vila Velha, ES · Híbrido · Meio período",
     description:
-      "Atuei na sustentação e evolução de sites, sistemas web e APIs, participando do desenvolvimento de funcionalidades, manutenção de aplicações e atendimento de demandas de clientes.",
+      "Desenvolvi e evoluí sistemas web, portais e APIs para sindicatos e conselhos profissionais do Espírito Santo, do levantamento de requisitos à publicação.",
     details: [
-      "Correção de bugs, implementação de melhorias e evolução contínua dos sistemas.",
-      "Participação no levantamento e análise de requisitos para definição de soluções alinhadas às necessidades dos projetos.",
-      "Desenvolvimento de site para o SINTRABEL (Sindicato dos Cabeleireiros), seguindo um modelo de layout, organização e requisitos governamentais.",
-      "Atuação na integração e manutenção de aplicações web e APIs REST, utilizando MySQL para armazenamento e consulta de dados.",
-      "Desenvolvimento e manutenção de aplicações utilizando PHP, HTML, CSS e JavaScript.",
-      "Publicação e atualização de arquivos e aplicações em servidores por meio de FTP.",
+      "Sistema de gestão do SINTRABEL (Sindicato dos Cabeleireiros do ES), que reuniu mais de 32 mil cadastros de profissionais em uma única plataforma e reduziu o trabalho manual.",
+      "Módulo de campanhas via WhatsApp, com envio de textos e imagens para toda a base ou por categoria.",
+      "Portal institucional do SINTRABEL, seguindo o modelo de layout e os requisitos governamentais.",
+      "Portal institucional do CRTR 13ª Região (Conselho Regional de Técnicos em Radiologia do ES), desenvolvido por completo.",
+      "Evolução contínua dos sistemas: novas funcionalidades, correção de bugs, integração de APIs REST e publicação via cPanel e FTP.",
     ],
     technologies: [
       {
@@ -116,6 +116,11 @@ export const experiences = [
         name: "PHP",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
       },
+      {
+        name: "Bootstrap",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+      },
+      { name: "cPanel" },
       { name: "FTP" },
       {
         name: "ChatGPT",

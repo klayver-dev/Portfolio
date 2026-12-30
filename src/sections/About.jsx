@@ -7,7 +7,7 @@ const highlights = [
   },
   {
     value: "+32 mil",
-    label: "cadastros de clientes reunidos em um só sistema, com menos trabalho manual",
+    label: "cadastros de profissionais reunidos em um só sistema, com menos trabalho manual",
   },
   {
     value: "Computação",
@@ -43,8 +43,8 @@ export const About = () => {
           <p className="text-lg text-zinc-300 leading-relaxed reveal">
             Sou desenvolvedor Full Stack e Mobile. Hoje faço parte do time da
             Lippaus, onde desenvolvo aplicações web e mobile com React, React Native, Next.js
-            e TypeScript. Antes, passei 2 anos na WON criando e evoluindo
-            sistemas web.
+            e TypeScript. Antes, passei 2 anos na WON criando sistemas e
+            portais para sindicatos e conselhos profissionais do Espírito Santo.
           </p>
         </div>
 
