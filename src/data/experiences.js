@@ -4,8 +4,8 @@ export const experiences = [
     start: "2026-11",
     end: null, // null = emprego atual
     role: "Desenvolvedor de Software",
-    company: "Syno",
-    logo: "/syno.svg",
+    company: "Lippaus",
+    logo: "/lippaus.png",
     location: "Cariacica, ES · Híbrido",
     description:
       "Atuação no desenvolvimento de aplicações web e mobile, participando da implementação de funcionalidades, integração entre frontend e backend, desenvolvimento de APIs e utilização do banco de dados PostgreSQL.",
@@ -155,7 +155,7 @@ export const formatDuration = (experience) => {
 };
 
 // Base do contador "X+ anos": sobe 1 ano sempre em setembro.
-// É set/2024, e não jan/2024, para descontar o intervalo entre a WON e a Syno.
+// É set/2024, e não jan/2024, para descontar o intervalo entre a WON e a Lippaus.
 const EXPERIENCE_SINCE = "2024-09";
 
 export const totalYears = Math.floor(
