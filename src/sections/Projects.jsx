@@ -21,11 +21,11 @@ const projects = [
       "A solução: o site confere o carrinho com a API ao abrir e antes do envio. Remove o que saiu do catálogo, atualiza os preços e avisa o cliente.",
     ],
     images: [
-      "/projects/defsilk-home.jpg",
-      "/projects/defsilk-product.jpg",
       "/projects/defsilk-admin-products.jpg",
       "/projects/defsilk-admin-edit.jpg",
       "/projects/defsilk-admin-categories.jpg",
+      "/projects/defsilk-home.jpg",
+      "/projects/defsilk-product.jpg",
     ],
     tags: [
       {
