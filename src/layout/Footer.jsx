@@ -31,7 +31,7 @@ export const Footer = () => {
               Klayver Martins
             </p>
             <p className="mt-1 text-sm text-zinc-400">
-              Desenvolvedor Full Stack · Vila Velha, ES
+              Desenvolvedor Full Stack e Mobile · Vila Velha, ES
             </p>
 
             <div className="mt-5 flex items-center gap-3">

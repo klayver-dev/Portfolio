@@ -12,11 +12,11 @@ const technologies = [
   { name: "JavaScript", svg: icon("javascript/javascript") },
   { name: "TypeScript", svg: icon("typescript/typescript") },
   { name: "React", svg: icon("react/react") },
+  { name: "React Native", svg: icon("reactnative/reactnative") },
   { name: "Next.js", svg: icon("nextjs/nextjs"), invert: true },
   { name: "Node.js", svg: icon("nodejs/nodejs") },
   { name: "NestJS", svg: icon("nestjs/nestjs") },
-  { name: "PHP", svg: icon("php/php") },
-  { name: "MySQL", svg: icon("mysql/mysql") },
+  { name: "PostgreSQL", svg: icon("postgresql/postgresql") },
   { name: "Git", svg: icon("git/git") },
 ];
 

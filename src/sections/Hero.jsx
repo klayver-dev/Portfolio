@@ -10,7 +10,7 @@ import { totalYears } from "@/data/experiences";
 import { TechMarquee } from "@/components/TechMarquee";
 import { AnimatedBorderButton } from "../components/AnimatedBorderButton";
 
-const roles = ["Full Stack", "Front-End", "Back-End"];
+const roles = ["Full Stack", "Mobile"];
 
 export const Hero = () => {
   const [currentRoleIdx, setCurrentRoleIdx] = useState(0);
@@ -89,13 +89,6 @@ export const Hero = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Column - Text Content */}
           <div className="space-y-8">
-            <div className="reveal">
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary font-medium">
-                <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                Disponível para novos desafios
-              </span>
-            </div>
-
             {/* Headline */}
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight reveal text-secondary-foreground">
@@ -114,7 +107,7 @@ export const Hero = () => {
 
               <p className="text-base md:text-lg text-zinc-400 max-w-lg reveal leading-relaxed">
                 Graduando em Ciências da Computação. Desenvolvo aplicações web e
-                APIs com PHP, React, Next.js e Node.js.
+                mobile com React, React Native, Next.js e TypeScript.
               </p>
             </div>
 
@@ -137,15 +130,21 @@ export const Hero = () => {
             <div className="flex items-center gap-4 reveal">
               <span className="text-sm text-muted-foreground">Me siga: </span>
               {[
-                { icon: Github, href: "https://github.com/klayver-dev" },
+                {
+                  icon: Github,
+                  href: "https://github.com/klayver-dev",
+                  label: "GitHub",
+                },
                 {
                   icon: Linkedin,
                   href: "https://www.linkedin.com/in/klayver-paula-martins/",
+                  label: "LinkedIn",
                 },
               ].map((social, idx) => (
                 <a
                   key={idx}
                   href={social.href}
+                  aria-label={social.label}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-full glass hover:bg-primary/10 hover:text-primary transition-all duration-300"
@@ -172,7 +171,7 @@ export const Hero = () => {
                   className="w-full aspect-[4/5] object-cover rounded-2xl"
                 />
 
-                {/* Rodapé do card: experiência e disponibilidade */}
+                {/* Rodapé do card: experiência e foco atual */}
                 <div className="grid grid-cols-2 divide-x divide-border px-2 pt-5 pb-4">
                   <div className="flex items-center justify-center gap-3 pr-2">
                     <span className="text-3xl font-bold tracking-tight text-primary">
@@ -185,12 +184,11 @@ export const Hero = () => {
                     </span>
                   </div>
                   <div className="flex items-center justify-center gap-3 pl-2">
-                    <span className="w-2.5 h-2.5 shrink-0 rounded-full bg-green-500 ring-4 ring-green-500/20" />
                     <span className="text-xs leading-snug text-zinc-400">
                       <span className="block text-sm font-semibold text-primary">
-                        Disponível
+                        Web e Mobile
                       </span>
-                      para trabalhar
+                      foco atual
                     </span>
                   </div>
                 </div>

@@ -41,9 +41,10 @@ export const About = () => {
           </div>
 
           <p className="text-lg text-zinc-300 leading-relaxed reveal">
-            Sou desenvolvedor Full Stack e hoje faço parte do time da Lippaus. Antes,
-            passei 2 anos na WON criando sistemas web em PHP e MySQL. Também
-            desenvolvo com React, Next.js, Node.js e NestJS.
+            Sou desenvolvedor Full Stack e Mobile. Hoje faço parte do time da
+            Lippaus, onde desenvolvo aplicações web e mobile com React, React Native, Next.js
+            e TypeScript. Antes, passei 2 anos na WON criando e evoluindo
+            sistemas web.
           </p>
         </div>
 

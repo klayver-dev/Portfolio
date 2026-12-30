@@ -33,9 +33,8 @@ export const Contact = () => {
           </h2>
 
           <p className="text-muted-foreground reveal">
-            Aberto a novas oportunidades, projetos e conexões profissionais. Se
-            deseja conversar sobre desenvolvimento de software, tecnologia ou
-            possíveis colaborações, entre em contato.
+            Para falar sobre projetos, tecnologia ou desenvolvimento web e
+            mobile, entre em contato por um dos canais abaixo.
           </p>
         </div>
 
@@ -46,11 +45,11 @@ export const Contact = () => {
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="w-3 h-3 bg-green-500 rounded-full animate-pulse" />
-                  <span className="font-medium">Aberto a oportunidades</span>
+                  <span className="font-medium">Aberto a conversas</span>
                 </div>
                 <ExpandableText
-                  text="Busco oportunidades para atuar no desenvolvimento de sistemas e APIs, contribuindo na construção de aplicações modernas e escaláveis. Tenho experiência prática com projetos reais e foco em arquitetura bem estruturada, performance e boas práticas de desenvolvimento."
-                  limit={130}
+                  text="Desenvolvo aplicações web e mobile com React, React Native, Next.js e TypeScript. Atualmente trabalho na Lippaus e curso Ciências da Computação."
+                  limit={200}
                   className="mb-8"
                 />
               </div>

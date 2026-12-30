@@ -6,7 +6,6 @@ import {
   Wrench,
   Database,
   Library,
-  Brain,
 } from "lucide-react";
 
 const skillCategories = [
@@ -40,6 +39,10 @@ const skillCategories = [
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
       },
       {
+        name: "React Native",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactnative/reactnative-original.svg",
+      },
+      {
         name: "Next.js",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
       },
@@ -62,10 +65,6 @@ const skillCategories = [
         name: "Nest.js",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nestjs/nestjs-original.svg",
       },
-      {
-        name: "PHP",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-      },
     ],
   },
   {
@@ -74,16 +73,12 @@ const skillCategories = [
     icon: Database,
     skills: [
       {
-        name: "MySQL",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
-      },
-      {
         name: "PostgreSQL",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
       },
       {
-        name: "MongoDB",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+        name: "MySQL",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
       },
       {
         name: "Prisma ORM",
@@ -131,36 +126,13 @@ const skillCategories = [
         name: "GitHub",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
       },
-    ],
-  },
-  {
-    id: "softskills",
-    title: "Soft Skills",
-    icon: Brain,
-    skills: [
       {
-        name: "Comunicação",
+        name: "Docker",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
       },
       {
-        name: "Trabalho em Equipe",
-      },
-      {
-        name: "Resolução de Problemas",
-      },
-      {
-        name: "Liderança",
-      },
-      {
-        name: "Adaptabilidade",
-      },
-      {
-        name: "Inteligência Emocional",
-      },
-      {
-        name: "Gestão de Tempo",
-      },
-      {
-        name: "Pensamento Crítico",
+        name: "Claude Code",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/claude/claude-original.svg",
       },
     ],
   },
@@ -187,10 +159,10 @@ export const Skills = () => {
           </span>
 
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-4 reveal text-secondary-foreground">
-            Tecnologias que
+            Tecnologias
             <span className="font-serif italic font-normal text-white">
               {" "}
-              eu domino.
+              com que trabalho.
             </span>
           </h2>
         </div>
@@ -208,6 +180,7 @@ export const Skills = () => {
                 {/* Header Slim */}
                 <button
                   onClick={() => toggleCategory(category.id)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between p-4 text-left focus:outline-none bg-surface/30 hover:bg-surface/50 transition-colors"
                 >
                   <div className="flex items-center gap-3">

@@ -9,6 +9,12 @@ import {
   Maximize2,
   X,
   Download,
+  Split,
+  Settings,
+  Terminal,
+  Gift,
+  MonitorSmartphone,
+  Clapperboard,
 } from "lucide-react";
 
 const certificates = [
@@ -90,7 +96,7 @@ const certificates = [
     technologies: [
       {
         name: "",
-        svg: "https://api.iconify.design/lucide:split.svg?color=%2322c55e",
+        icon: Split,
       },
     ],
   },
@@ -103,7 +109,7 @@ const certificates = [
     technologies: [
       {
         name: "",
-        svg: "https://api.iconify.design/lucide:settings.svg?color=cyan",
+        icon: Settings,
       },
     ],
   },
@@ -153,8 +159,8 @@ const certificates = [
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
       },
       {
-        name: "Github",
-        svg: "https://api.iconify.design/mdi:github.svg?color=white",
+        name: "GitHub",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
       },
     ],
   },
@@ -167,7 +173,7 @@ const certificates = [
     technologies: [
       {
         name: "",
-        svg: "https://api.iconify.design/lucide:terminal.svg?color=%2322c55e",
+        icon: Terminal,
       },
     ],
   },
@@ -193,7 +199,7 @@ const certificates = [
     technologies: [
       {
         name: "Sorteio",
-        svg: "https://api.iconify.design/lucide:gift.svg?color=%2322c55e",
+        icon: Gift,
       },
     ],
   },
@@ -206,7 +212,7 @@ const certificates = [
     technologies: [
       {
         name: "",
-        svg: "https://api.iconify.design/lucide:monitor-smartphone.svg?color=%2322c55e",
+        icon: MonitorSmartphone,
       },
     ],
   },
@@ -236,7 +242,7 @@ const certificates = [
     technologies: [
       {
         name: "",
-        svg: "https://api.iconify.design/mdi:movie-roll.svg?color=white",
+        icon: Clapperboard,
       },
     ],
   },
@@ -368,7 +374,7 @@ const certificates = [
     title: "Next.js App Router e Testes - React",
     issuer: "Rocketseat",
     date: "2026",
-    link: "https://app.rocketseat.com.br/certificates/seu-id",
+    link: "",
     image: "/certificados/rocketseat/1.jpg", // Caminho para você alterar depois
     technologies: [
       {
@@ -381,26 +387,158 @@ const certificates = [
       },
       {
         name: "Cypress",
-        svg: "https://api.iconify.design/simple-icons:cypress.svg?color=white",
+        svg: "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/cypress.svg",
       },
     ],
   },
 ];
 
-// Agrupa os certificados pela plataforma
+// Destaques, do mais para o menos importante
+const FEATURED = [
+  "React & Next",
+  "Next.js App Router e Testes - React",
+  "TypeScript",
+  "Node.js",
+];
+
+// Introdutórios: ficam no fim da lista completa
+const INTRODUCTORY = ["Terminal", "Comece aqui"];
+
+const featuredCertificates = FEATURED.map((title) =>
+  certificates.find((cert) => cert.title === title),
+);
+
+const rank = ({ title }) => {
+  if (FEATURED.includes(title)) return FEATURED.indexOf(title);
+  if (INTRODUCTORY.includes(title)) return 100 + INTRODUCTORY.indexOf(title);
+  return 50;
+};
+
+// Agrupa os certificados pela plataforma, com os mais importantes primeiro
 const groupCertificatesByIssuer = () => {
-  return certificates.reduce((acc, cert) => {
+  return [...certificates].sort((a, b) => rank(a) - rank(b)).reduce((acc, cert) => {
     if (!acc[cert.issuer]) acc[cert.issuer] = [];
     acc[cert.issuer].push(cert);
     return acc;
   }, {});
 };
 
+const CertificateCard = ({ cert, onOpenImage, className = "" }) => (
+    <div
+      className={`group glass rounded-2xl border border-border/60 hover:border-primary/40 transition-all duration-500 flex flex-col h-auto overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md ${className}`}
+    >
+      {/* Imagem do Certificado */}
+      <button
+        type="button"
+        aria-label={`Ampliar certificado ${cert.title}`}
+        className="relative w-full aspect-video overflow-hidden border-b border-border/50 bg-black/20 flex items-center justify-center cursor-pointer group/image"
+        onClick={() => onOpenImage(cert.image)}
+      >
+        {cert.image ? (
+          <img
+            src={cert.image}
+            alt={cert.title}
+            loading="lazy"
+            className="w-full h-full object-cover sm:object-contain p-0 sm:p-2 transition-transform duration-700 group-hover/image:scale-105"
+          />
+        ) : (
+          <Award className="w-10 h-10 text-muted-foreground/30" />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-80 transition-opacity duration-300 group-hover/image:opacity-90" />
+
+        {/* Ícone de Expandir no Hover */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/image:opacity-100 transition-opacity duration-300">
+          <div className="p-3 rounded-full bg-black/50 backdrop-blur-sm text-white">
+            <Maximize2 className="w-5 h-5 sm:w-6 sm:h-6" />
+          </div>
+        </div>
+      </button>
+
+      {/* Informações */}
+      <div className="p-4 sm:p-5 flex flex-col flex-grow">
+        <div className="flex-grow">
+          <h3 className="text-base font-bold leading-tight mb-3 group-hover:text-primary transition-colors line-clamp-2">
+            {cert.title}
+          </h3>
+
+          {/* Badges de Tecnologia */}
+          {cert.technologies && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {cert.technologies.map((tech, tIdx) => (
+                <div
+                  key={tIdx}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface/50 border border-border/50 transition-colors hover:border-primary/50 hover:bg-surface group/tech"
+                >
+                  {tech.icon && (
+                    <tech.icon
+                      aria-hidden="true"
+                      className="w-3.5 h-3.5 text-zinc-300"
+                    />
+                  )}
+                  {tech.svg && (
+                    <img
+                      src={tech.svg}
+                      alt={tech.name}
+                      className={`w-3.5 h-3.5 object-contain transition-transform duration-300 group-hover/tech:scale-110 ${
+                        ["GitHub", "Next", "Cypress"].includes(tech.name) ? "invert" : ""
+                      }`}
+                      onError={(e) => {
+                        e.currentTarget.style.display =
+                          "none";
+                      }}
+                    />
+                  )}
+                  <span className="text-[10px] font-semibold text-muted-foreground transition-colors group-hover/tech:text-foreground">
+                    {tech.name}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/30">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold">
+            <Calendar className="w-3.5 h-3.5" />
+            {cert.date}
+          </div>
+          <div className="flex gap-4">
+            {cert.image && (
+              <a
+                href={cert.image}
+                download={`Certificado-${cert.title}.${cert.image.split(".").pop()}`}
+                className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors group/download"
+                title="Baixar Certificado"
+              aria-label={`Baixar certificado ${cert.title}`}
+              >
+                <Download className="w-3.5 h-3.5 group-hover/download:translate-y-0.5 transition-transform" />
+              </a>
+            )}
+            {cert.link && (
+              <a
+                href={cert.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors group/link"
+              >
+                Ver Oficial
+                <ExternalLink className="w-3 h-3 group-hover/link:-translate-y-0.5 transition-transform" />
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+);
+
 export const Certificates = () => {
   const groupedCertificates = groupCertificatesByIssuer();
 
   // Controla qual Dropdown (sanfona) está aberto
   const [openGroup, setOpenGroup] = useState(null);
+
+  // Mostra a lista completa abaixo dos destaques
+  const [showAll, setShowAll] = useState(false);
 
   const toggleGroup = (issuer) => {
     setOpenGroup((prev) => (prev === issuer ? null : issuer));
@@ -479,24 +617,60 @@ export const Certificates = () => {
           </h2>
 
           <p className="text-sm sm:text-base text-muted-foreground reveal px-4">
-            Especializações e certificações organizadas pelas plataformas onde
-            consolidei meus estudos.
+            Os principais em destaque, com a lista completa logo abaixo.
           </p>
         </div>
 
-        {/* Dropdowns com Carrossel embutido */}
-        <div className="max-w-6xl mx-auto space-y-4">
+        {/* Destaques */}
+        <div className="max-w-6xl mx-auto grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {featuredCertificates.map((cert) => (
+            <div key={cert.title} className="reveal flex">
+              <CertificateCard
+                cert={cert}
+                onOpenImage={setLightboxImage}
+                className="w-full"
+              />
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-8 mb-8 reveal">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            aria-controls="all-certificates"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border px-6 text-sm font-medium text-foreground transition-colors duration-300 hover:border-primary/50"
+          >
+            {showAll
+              ? "Mostrar só os destaques"
+              : `Ver todos os ${certificates.length} certificados`}
+            <ChevronDown
+              className={`w-4 h-4 transition-transform duration-300 ${
+                showAll ? "rotate-180" : ""
+              }`}
+            />
+          </button>
+        </div>
+
+        {/* Lista completa: dropdowns com carrossel embutido */}
+        <div
+          id="all-certificates"
+          hidden={!showAll}
+          className="max-w-6xl mx-auto space-y-4"
+        >
           {Object.entries(groupedCertificates).map(([issuer, certs]) => {
             const isOpen = openGroup === issuer;
 
             return (
               <div
                 key={issuer}
-                className="glass rounded-xl border border-border overflow-hidden reveal transition-colors duration-300 hover:border-primary/30"
+                className="glass rounded-xl border border-border overflow-hidden transition-colors duration-300 hover:border-primary/30"
               >
                 {/* Cabeçalho do Dropdown */}
                 <button
                   onClick={() => toggleGroup(issuer)}
+                  aria-expanded={isOpen}
                   className="w-full flex items-center justify-between p-4 sm:p-6 text-left focus:outline-none bg-surface/30 hover:bg-surface/50 transition-colors"
                 >
                   <div className="flex items-center gap-3 sm:gap-4">
@@ -551,103 +725,13 @@ export const Certificates = () => {
                         ref={(el) => (carouselRefs.current[issuer] = el)}
                         className="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 pb-4 scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                       >
-                        {certs.map((cert, certIdx) => (
-                          <div
-                            key={certIdx}
-                            className="snap-start shrink-0 w-[280px] sm:w-[320px] lg:w-[350px] group glass rounded-2xl border border-border/60 hover:border-primary/40 transition-all duration-500 flex flex-col h-auto overflow-hidden hover:-translate-y-1 shadow-sm hover:shadow-md"
-                          >
-                            {/* Imagem do Certificado */}
-                            <div
-                              className="relative aspect-video overflow-hidden border-b border-border/50 bg-black/20 flex items-center justify-center cursor-pointer group/image"
-                              onClick={() => setLightboxImage(cert.image)}
-                            >
-                              {cert.image ? (
-                                <img
-                                  src={cert.image}
-                                  alt={cert.title}
-                                  className="w-full h-full object-cover sm:object-contain p-0 sm:p-2 transition-transform duration-700 group-hover/image:scale-105"
-                                />
-                              ) : (
-                                <Award className="w-10 h-10 text-muted-foreground/30" />
-                              )}
-                              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent opacity-80 transition-opacity duration-300 group-hover/image:opacity-90" />
-
-                              {/* Ícone de Expandir no Hover */}
-                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/image:opacity-100 transition-opacity duration-300">
-                                <div className="p-3 rounded-full bg-black/50 backdrop-blur-sm text-white">
-                                  <Maximize2 className="w-5 h-5 sm:w-6 sm:h-6" />
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Informações */}
-                            <div className="p-4 sm:p-5 flex flex-col flex-grow">
-                              <div className="flex-grow">
-                                <h3 className="text-base font-bold leading-tight mb-3 group-hover:text-primary transition-colors line-clamp-2">
-                                  {cert.title}
-                                </h3>
-
-                                {/* Badges de Tecnologia */}
-                                {cert.technologies && (
-                                  <div className="flex flex-wrap gap-2 mb-4">
-                                    {cert.technologies.map((tech, tIdx) => (
-                                      <div
-                                        key={tIdx}
-                                        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface/50 border border-border/50 transition-colors hover:border-primary/50 hover:bg-surface group/tech"
-                                      >
-                                        {tech.svg && (
-                                          <img
-                                            src={tech.svg}
-                                            alt={tech.name}
-                                            className={`w-3.5 h-3.5 object-contain transition-transform duration-300 group-hover/tech:scale-110 ${
-                                              tech.name === "GitHub"
-                                                ? "invert"
-                                                : ""
-                                            }`}
-                                            onError={(e) => {
-                                              e.currentTarget.style.display =
-                                                "none";
-                                            }}
-                                          />
-                                        )}
-                                        <span className="text-[10px] font-semibold text-muted-foreground transition-colors group-hover/tech:text-foreground">
-                                          {tech.name}
-                                        </span>
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-
-                              <div className="flex items-center justify-between mt-auto pt-4 border-t border-border/30">
-                                <div className="flex items-center gap-2 text-xs text-muted-foreground font-semibold">
-                                  <Calendar className="w-3.5 h-3.5" />
-                                  {cert.date}
-                                </div>
-                                <div className="flex gap-4">
-                                  {cert.image && (
-                                    <a
-                                      href={cert.image}
-                                      download={`Certificado-${cert.title}.${cert.image.split(".").pop()}`}
-                                      className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors group/download"
-                                      title="Baixar Certificado"
-                                    >
-                                      <Download className="w-3.5 h-3.5 group-hover/download:translate-y-0.5 transition-transform" />
-                                    </a>
-                                  )}
-                                  <a
-                                    href={cert.link}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="flex items-center gap-1 text-xs font-bold text-muted-foreground hover:text-primary transition-colors group/link"
-                                  >
-                                    Ver Oficial
-                                    <ExternalLink className="w-3 h-3 group-hover/link:-translate-y-0.5 transition-transform" />
-                                  </a>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
+                        {certs.map((cert) => (
+                          <CertificateCard
+                            key={cert.title}
+                            cert={cert}
+                            onOpenImage={setLightboxImage}
+                            className="snap-start shrink-0 w-[280px] sm:w-[320px] lg:w-[350px]"
+                          />
                         ))}
                       </div>
                     </div>
@@ -668,6 +752,7 @@ export const Certificates = () => {
         >
           <button
             onClick={() => setLightboxImage(null)}
+            aria-label="Fechar certificado"
             className="absolute top-4 right-4 sm:top-8 sm:right-8 p-2 sm:p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
           >
             <X className="w-6 h-6" />

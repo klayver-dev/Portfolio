@@ -8,8 +8,22 @@ export const experiences = [
     logo: "/lippaus.png",
     location: "Cariacica, ES · Híbrido",
     description:
-      "Atuação no desenvolvimento de aplicações web e mobile, participando da implementação de funcionalidades, integração entre frontend e backend, desenvolvimento de APIs e utilização do banco de dados PostgreSQL.",
+      "Desenvolvo as aplicações web e mobile da Lippaus, criando novas funcionalidades, corrigindo bugs e integrando as telas com as APIs.",
+    details: [
+      "Interfaces web em React e Next.js e aplicativos em React Native, com TypeScript.",
+      "Validação de dados com Zod.",
+      "Uso de Docker, Git e GitHub no dia a dia.",
+      "Claude Code como ferramenta de apoio ao desenvolvimento.",
+    ],
     technologies: [
+      {
+        name: "HTML5",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+      },
+      {
+        name: "CSS3",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+      },
       {
         name: "JavaScript",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
@@ -35,28 +49,20 @@ export const experiences = [
         svg: "https://cdn.jsdelivr.net/gh/colinhacks/zod@v3.23.8/logo.svg",
       },
       {
-        name: "Node.js",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg",
-      },
-      {
-        name: "Nest.js",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nestjs/nestjs-original.svg",
-      },
-      {
-        name: "PostgreSQL",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
-      },
-      {
-        name: "Prisma",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg",
-      },
-      {
         name: "Git",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
       },
       {
         name: "GitHub",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg",
+      },
+      {
+        name: "Docker",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+      },
+      {
+        name: "Claude Code",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/claude/claude-original.svg",
       },
     ],
   },
@@ -70,11 +76,11 @@ export const experiences = [
     description:
       "Atuei na sustentação e evolução de sites, sistemas web e APIs, participando do desenvolvimento de funcionalidades, manutenção de aplicações e atendimento de demandas de clientes.",
     details: [
-      "Desenvolvimento e manutenção de aplicações utilizando PHP, HTML, CSS e JavaScript.",
       "Correção de bugs, implementação de melhorias e evolução contínua dos sistemas.",
       "Participação no levantamento e análise de requisitos para definição de soluções alinhadas às necessidades dos projetos.",
       "Desenvolvimento de site para o SINTRABEL (Sindicato dos Cabeleireiros), seguindo um modelo de layout, organização e requisitos governamentais.",
       "Atuação na integração e manutenção de aplicações web e APIs REST, utilizando MySQL para armazenamento e consulta de dados.",
+      "Desenvolvimento e manutenção de aplicações utilizando PHP, HTML, CSS e JavaScript.",
       "Publicação e atualização de arquivos e aplicações em servidores por meio de FTP.",
     ],
     technologies: [
@@ -95,10 +101,6 @@ export const experiences = [
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
       },
       {
-        name: "PHP",
-        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
-      },
-      {
         name: "MySQL",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
       },
@@ -110,7 +112,19 @@ export const experiences = [
         name: "Git",
         svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
       },
+      {
+        name: "PHP",
+        svg: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+      },
       { name: "FTP" },
+      {
+        name: "ChatGPT",
+        svg: "https://cdn.jsdelivr.net/npm/simple-icons@13/icons/openai.svg",
+      },
+      {
+        name: "Grok",
+        svg: "https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.102.0/icons/grok.svg",
+      },
     ],
   },
 ];

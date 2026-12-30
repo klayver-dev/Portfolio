@@ -100,7 +100,7 @@ export const Experience = () => {
                               src={tech.svg}
                               alt={tech.name}
                               className={`w-4 h-4 object-contain transition-transform duration-300 group-hover:scale-110 ${
-                                ["Next.js", "Prisma", "GitHub"].includes(tech.name) ? "invert" : ""
+                                ["Next.js", "Prisma", "GitHub", "ChatGPT", "Grok"].includes(tech.name) ? "invert" : ""
                               }`}
                               onError={(e) => {
                                 e.currentTarget.style.display = "none";

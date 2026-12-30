@@ -14,7 +14,12 @@ const projects = [
   {
     title: "Ordem dos livros",
     description:
-      "Plataforma web desenvolvida para auxiliar leitores a descobrirem a ordem correta de leitura de séries, sagas e obras literárias. O sistema centraliza informações sobre autores, coleções e publicações, facilitando a consulta da ordem cronológica e de publicação de forma rápida e organizada.",
+      "Projeto de estudo: site que mostra a ordem de leitura de séries de livros, para quem não sabe por qual começar.",
+    details: [
+      "O que construí: páginas de séries e de autores ligadas entre si, em SvelteKit, com a lista de livros na ordem de leitura. Hoje reúne 3 séries e 16 livros.",
+      "O desafio: dar uma página própria a cada série e a cada autor, com biografias longas e formatadas.",
+      "A solução: rotas dinâmicas montam as páginas a partir dos dados, e as biografias são escritas em Markdown. Para incluir uma série, basta adicionar os dados.",
+    ],
     images: ["/projects/ordem.jpg"],
     tags: [
       {
@@ -44,7 +49,12 @@ const projects = [
   {
     title: "Dev store",
     description:
-      "Plataforma de e-commerce desenvolvida com Next.js (App Router), que simula uma loja virtual com vitrine de produtos, catálogo, busca, carrinho e páginas de detalhes. O projeto foca em uma interface moderna e responsiva, com navegação otimizada e boa organização de componentes, aplicando boas práticas do ecossistema React.",
+      "Projeto de estudo: loja virtual de demonstração, com o caminho da vitrine até o carrinho. Não processa pagamentos.",
+    details: [
+      "O que construí: vitrine, busca, página de produto e carrinho em Next.js (App Router), com API própria e layout responsivo.",
+      "O desafio: a página inicial buscava os produtos chamando a API do próprio site, uma etapa desnecessária.",
+      "A solução: uma camada de dados única, usada pela página inicial e pela API. A busca e o carrinho têm testes automatizados com Cypress.",
+    ],
     images: [
       "/projects/devstore-home.jpg",
       "/projects/devstore-product.jpg",
@@ -129,13 +139,15 @@ const ProjectCard = ({ project, onOpenImage }) => {
           <>
             <button
               onClick={prevImage}
-              className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
+              aria-label="Imagem anterior"
+              className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={nextImage}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
+              aria-label="Próxima imagem"
+              className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full glass opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-primary-foreground z-30"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -160,40 +172,20 @@ const ProjectCard = ({ project, onOpenImage }) => {
               e.stopPropagation();
               onOpenImage(project.images, currentImgIndex);
             }}
+            aria-label={`Ampliar imagem do projeto ${project.title}`}
             className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
           >
             <Maximize2 className="w-5 h-5" />
           </button>
-
-          <a
-            href={project.link}
-            target="_blank"
-            onClick={(e) => e.stopPropagation()}
-            className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
-          >
-            <ArrowUpRight className="w-5 h-5" />
-          </a>
-          <a
-            href={project.github}
-            target="_blank"
-            onClick={(e) => e.stopPropagation()}
-            className="p-3 rounded-full glass hover:bg-primary hover:text-primary-foreground transition-all pointer-events-auto shadow-lg"
-          >
-            <Github className="w-5 h-5" />
-          </a>
         </div>
       </div>
 
       <div className="p-6 space-y-4 flex-1 flex flex-col">
-        <div className="flex items-start justify-between">
-          <h3 className="text-xl font-semibold group-hover:text-primary transition-colors">
-            {project.title}
-          </h3>
-          <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
-        </div>
+        <h3 className="text-xl font-semibold">{project.title}</h3>
         <ExpandableText
           text={project.description}
-          limit={120}
+          details={project.details}
+          limit={160}
           className="flex-1"
         />
 
@@ -221,6 +213,28 @@ const ProjectCard = ({ project, onOpenImage }) => {
               </span>
             </div>
           ))}
+        </div>
+
+        {/* Links sempre visíveis, também no celular */}
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver o site do projeto ${project.title}`}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-primary bg-primary text-sm font-medium text-primary-foreground transition-colors duration-300 hover:bg-primary/90"
+          >
+            Ver site <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ver o código do projeto ${project.title}`}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border text-sm font-medium text-foreground transition-colors duration-300 hover:border-primary/50"
+          >
+            <Github className="w-4 h-4" /> Código
+          </a>
         </div>
       </div>
     </div>
@@ -278,17 +292,16 @@ export const Projects = () => {
           </span>
 
           <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6 reveal text-secondary-foreground">
-            Soluções que unem
+            Projetos que
             <span className="font-serif italic font-normal text-white">
               {" "}
-              tecnologia e resultados
+              desenvolvi.
             </span>
           </h2>
 
           <p className="text-muted-foreground reveal">
-            Projetos que refletem minha experiência no desenvolvimento de
-            aplicações web e sistemas, com foco em qualidade, desempenho,
-            usabilidade e construção de soluções eficientes.
+            Projetos de estudo, feitos em cursos, com o código aberto no GitHub.
+            Em cada um, conto o que construí e o desafio técnico.
           </p>
         </div>
 
@@ -323,6 +336,7 @@ export const Projects = () => {
         >
           <button
             onClick={closeLightbox}
+            aria-label="Fechar imagem"
             className="absolute top-4 right-4 md:top-8 md:right-8 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
           >
             <X className="w-6 h-6" />
@@ -332,12 +346,14 @@ export const Projects = () => {
             <>
               <button
                 onClick={prevLightboxImage}
+                aria-label="Imagem anterior"
                 className="absolute left-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
               >
                 <ChevronLeft className="w-6 h-6" />
               </button>
               <button
                 onClick={nextLightboxImage}
+                aria-label="Próxima imagem"
                 className="absolute right-4 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 hover:bg-white/25 text-white transition-colors z-50"
               >
                 <ChevronRight className="w-6 h-6" />
