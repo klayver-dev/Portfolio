@@ -20,7 +20,13 @@ const projects = [
       "O desafio: o carrinho fica salvo no navegador, então o preço ou a disponibilidade de um produto pode mudar antes de o cliente enviar o pedido.",
       "A solução: o site confere o carrinho com a API ao abrir e antes do envio. Remove o que saiu do catálogo, atualiza os preços e avisa o cliente.",
     ],
-    images: ["/projects/defsilk-home.jpg", "/projects/defsilk-product.jpg"],
+    images: [
+      "/projects/defsilk-home.jpg",
+      "/projects/defsilk-product.jpg",
+      "/projects/defsilk-admin-products.jpg",
+      "/projects/defsilk-admin-edit.jpg",
+      "/projects/defsilk-admin-categories.jpg",
+    ],
     tags: [
       {
         name: "Next.js",
